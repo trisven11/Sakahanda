@@ -1,9 +1,9 @@
 import React from 'react';
-import { Home, MapPin, Smartphone, UserPlus, Trophy } from 'lucide-react';
+import { Home, Smartphone, UserPlus } from 'lucide-react';
 
 interface MobileBottomNavProps {
-  activeTab: 'overview' | 'register' | 'phone' | 'pitch';
-  setActiveTab: (tab: 'overview' | 'register' | 'phone' | 'pitch') => void;
+  activeTab: 'overview' | 'register' | 'phone';
+  setActiveTab: (tab: 'overview' | 'register' | 'phone') => void;
   unreadCount?: number;
 }
 
@@ -61,19 +61,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           )}
         </div>
         <span className="text-[10px] mt-0.5 tracking-tight">Phone</span>
-      </button>
-
-      {/* 4. Pitch & ROI */}
-      <button
-        onClick={() => setActiveTab('pitch')}
-        className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer ${
-          activeTab === 'pitch'
-            ? 'text-emerald-400 font-semibold'
-            : 'text-stone-400 hover:text-stone-200'
-        }`}
-      >
-        <Trophy className={`w-5 h-5 ${activeTab === 'pitch' ? 'text-emerald-400 scale-110' : 'text-stone-400'}`} />
-        <span className="text-[10px] mt-0.5 tracking-tight">Pitch</span>
       </button>
     </nav>
   );

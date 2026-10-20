@@ -3,8 +3,8 @@ import { Sprout, Volume2, VolumeX, Smartphone, History, Radio, MapPin } from 'lu
 import { TownConfig } from '../types/index.ts';
 
 interface HeaderProps {
-  activeTab: 'overview' | 'register' | 'phone' | 'pitch';
-  setActiveTab: (tab: 'overview' | 'register' | 'phone' | 'pitch') => void;
+  activeTab: 'overview' | 'register' | 'phone';
+  setActiveTab: (tab: 'overview' | 'register' | 'phone') => void;
   connected: boolean;
   clientCount: number;
   soundEnabled: boolean;
@@ -97,16 +97,6 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <Smartphone className="w-3.5 h-3.5 text-emerald-700" />
               <span>Telepono ng Magsasaka</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('pitch')}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
-                activeTab === 'pitch'
-                  ? 'bg-emerald-900 text-white shadow-xs'
-                  : 'text-stone-600 hover:text-stone-900 hover:bg-stone-200/50'
-              }`}
-            >
-              Pitch & ROI
             </button>
           </nav>
 

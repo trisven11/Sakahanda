@@ -12,7 +12,6 @@ import { SMSOutbox } from './components/SMSOutbox.tsx';
 import { FarmerPhoneWidget } from './components/FarmerPhoneWidget.tsx';
 import { RegisterFarmerView } from './components/RegisterFarmerView.tsx';
 import { FullFarmerPhoneView } from './components/FullFarmerPhoneView.tsx';
-import { HackathonPitchView } from './components/HackathonPitchView.tsx';
 import { StageRemoteController } from './components/StageRemoteController.tsx';
 import { MultiplayerModal } from './components/MultiplayerModal.tsx';
 import { AlertToast } from './components/AlertToast.tsx';
@@ -33,7 +32,7 @@ export default function App() {
     sendFarmerReply,
   } = useRealtimeState();
 
-  const [activeTab, setActiveTab] = useState<'overview' | 'register' | 'phone' | 'pitch'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'register' | 'phone'>('overview');
   const [selectedBarangayCode, setSelectedBarangayCode] = useState('045809005');
   const [multiplayerModalOpen, setMultiplayerModalOpen] = useState(false);
   const [alertHistoryOpen, setAlertHistoryOpen] = useState(false);
@@ -215,9 +214,6 @@ export default function App() {
             currentTown={state.currentTown}
           />
         )}
-
-        {/* TAB 4: HACKATHON PITCH & Q&A APPENDIX */}
-        {activeTab === 'pitch' && <HackathonPitchView />}
       </main>
 
       {/* Footer */}
