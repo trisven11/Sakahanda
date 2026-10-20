@@ -1,5 +1,5 @@
-import React from 'react';
-import { Sprout, Volume2, VolumeX, Smartphone, History, Radio, MapPin } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Sprout, Volume2, VolumeX, Smartphone, History, Radio, MapPin, Clock } from 'lucide-react';
 import { TownConfig } from '../types/index.ts';
 
 interface HeaderProps {
@@ -29,6 +29,25 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenLiveSmsModal,
   currentTown,
 }) => {
+  const [phTime, setPhTime] = useState<string>('');
+
+  useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      setPhTime(
+        now.toLocaleTimeString('en-US', {
+          timeZone: 'Asia/Manila',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+        })
+      );
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
   return (
     <header className="bg-white/95 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30 shadow-2xs w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
@@ -58,9 +77,16 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="font-bold">{currentTown?.fullTitle || 'Morong, Rizal'}</span>
                 </span>
               </div>
-              <p className="text-[10px] sm:text-xs text-stone-500 font-medium truncate max-w-[130px] sm:max-w-none">
-                <span className="font-semibold text-emerald-800">MAO {currentTown?.name || 'Morong'} · </span>
-                Bantay-Tubig
+              <p className="text-[10px] sm:text-xs text-stone-500 font-medium truncate max-w-[130px] sm:max-w-none flex items-center gap-1">
+                <span className="font-semibold text-emerald-800">MAO {currentTown?.name || 'Morong'}</span>
+                <span>·</span>
+                <span className="hidden sm:inline">Bantay-Tubig</span>
+                {phTime && (
+                  <span className="inline-flex items-center text-[10px] text-stone-600 bg-stone-100 px-1 py-0.2 rounded font-mono border border-stone-200">
+                    <Clock className="w-2.5 h-2.5 mr-0.5 text-stone-500" />
+                    {phTime} PST
+                  </span>
+                )}
               </p>
             </div>
           </div>

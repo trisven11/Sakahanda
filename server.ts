@@ -36,6 +36,21 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
 
+// Philippine Standard Time (PST, UTC+8) formatter helpers
+function getPHTDate(): Date {
+  return new Date();
+}
+
+function getPHTTimeString(includeSeconds = false): string {
+  return new Date().toLocaleTimeString('en-US', {
+    timeZone: 'Asia/Manila',
+    hour: '2-digit',
+    minute: '2-digit',
+    ...(includeSeconds ? { second: '2-digit' } : {}),
+    hour12: true,
+  });
+}
+
 const app = express();
 app.use(express.json());
 
@@ -111,7 +126,7 @@ function recalculateState() {
     );
     const alertEvent: AlertEvent = {
       id: `alert-${Date.now()}`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      timestamp: getPHTTimeString(true),
       level: stateMachine.currentLevel,
       previousLevel,
       barangayName: brgyName,
@@ -166,8 +181,7 @@ function queueSmsForBarangay(barangayName: string, level: RiskLevel, daysUntilSt
   );
 
   const advisoryTexts = generateSMSAdvisory(level, barangayName, daysUntilStress, 'Okt 14');
-  const now = new Date();
-  const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const timeStr = getPHTTimeString(false);
 
   // If live real-phone SMS is configured, dispatch the text to the presenter's physical phone!
   if (liveSmsConfig.enabled && liveSmsConfig.apiKey && liveSmsConfig.phoneNumber) {
@@ -197,7 +211,7 @@ function queueSmsForBarangay(barangayName: string, level: RiskLevel, daysUntilSt
       const found = smsOutbox.find((s) => s.id === smsId);
       if (found) {
         found.status = 'sent';
-        found.sentAt = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        found.sentAt = getPHTTimeString(false);
         broadcast({ type: 'sms_sent', message: found });
         broadcastState();
       }
@@ -212,7 +226,7 @@ function getFullAppState(): AppState {
       sensorOnline,
       moisturePct: currentMoisturePct,
       rawAdc: currentRawAdc,
-      lastReadingTime: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+      lastReadingTime: getPHTTimeString(true),
       daysUntilStress: lastSimResult.daysUntilStress,
       currentDepletionMm: lastSimResult.initialDepletionMm,
       tawMm: lastSimResult.tawMm,
@@ -290,7 +304,7 @@ function applySensorReading(moisturePct: number, rawAdc?: number) {
     sensorId: currentTown.sensorId || 'ESP32-NODE-01',
     moisturePct: currentMoisturePct,
     raw: currentRawAdc,
-    recordedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+    recordedAt: getPHTTimeString(true),
   };
   sensorHistory.push(reading);
   if (sensorHistory.length > 30) sensorHistory.shift();
@@ -413,7 +427,7 @@ function handleFarmerReply(text: string, fromNumber?: string) {
     farmerName: farmer.name,
     barangayName: farmer.barangayName,
     text,
-    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    timestamp: getPHTTimeString(false),
     responseSent: replyText,
   };
   farmerReplies.unshift(replyRecord);
@@ -430,8 +444,8 @@ function handleFarmerReply(text: string, fromNumber?: string) {
     englishTranslation: replyText,
     ilocanoVersion: replyText,
     status: 'sent',
-    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    sentAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    timestamp: getPHTTimeString(false),
+    sentAt: getPHTTimeString(false),
     attempts: 1,
   });
 
@@ -634,7 +648,7 @@ setInterval(() => {
     sensorId: currentTown.sensorId || 'ESP32-NODE-01',
     moisturePct: newMoisture,
     raw: currentRawAdc + rawJitter,
-    recordedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+    recordedAt: getPHTTimeString(true),
   };
   sensorHistory.push(reading);
   if (sensorHistory.length > 20) sensorHistory.shift();
