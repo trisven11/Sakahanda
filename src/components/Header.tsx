@@ -12,7 +12,7 @@ interface HeaderProps {
   onOpenMultiplayerModal: () => void;
   onOpenAlertHistory: () => void;
   alertHistoryCount: number;
-  onOpenLiveSmsModal: () => void;
+  onOpenLiveSmsModal?: () => void;
   currentTown?: TownConfig;
 }
 
@@ -26,7 +26,6 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenMultiplayerModal,
   onOpenAlertHistory,
   alertHistoryCount,
-  onOpenLiveSmsModal,
   currentTown,
 }) => {
   const [phTime, setPhTime] = useState<string>('');
@@ -126,19 +125,8 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </nav>
 
-          {/* Right Action Icons (Responsive & Compact) */}
+          {/* Right Action Icons (Responsive & Clean) */}
           <div className="flex items-center space-x-1 sm:space-x-2 shrink-0">
-            {/* Real Phone SMS trigger */}
-            <button
-              onClick={onOpenLiveSmsModal}
-              title="Real-Phone SMS Setup"
-              className="flex items-center space-x-1 text-xs font-semibold px-2 sm:px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white transition-colors cursor-pointer shadow-2xs"
-            >
-              <Smartphone className="w-3.5 h-3.5 text-white" />
-              <span className="hidden sm:inline">Real Phone (SMS)</span>
-              <span className="sm:hidden text-[11px]">SMS</span>
-            </button>
-
             {/* Alert History Button */}
             <button
               onClick={onOpenAlertHistory}

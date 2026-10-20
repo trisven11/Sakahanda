@@ -110,7 +110,6 @@ export default function App() {
         onOpenMultiplayerModal={() => setMultiplayerModalOpen(true)}
         onOpenAlertHistory={() => setAlertHistoryOpen(true)}
         alertHistoryCount={state.alertHistory?.length || 0}
-        onOpenLiveSmsModal={() => setLiveSmsModalOpen(true)}
         currentTown={state.currentTown}
       />
 
