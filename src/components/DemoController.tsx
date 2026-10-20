@@ -9,6 +9,8 @@ import {
   Usb,
   AlertCircle,
   ExternalLink,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 
 interface DemoControllerProps {
@@ -26,7 +28,7 @@ export const DemoController: React.FC<DemoControllerProps> = ({
   onPreset,
   onReset,
 }) => {
-  const [showHardwareCode, setShowHardwareCode] = useState(false);
+  const [showConfig, setShowConfig] = useState(false);
   const [esp32Pinging, setEsp32Pinging] = useState(false);
   const [copiedMqtt, setCopiedMqtt] = useState(false);
   
@@ -203,53 +205,80 @@ void loop() {
           </p>
         </div>
 
-        {/* Wokwi & MQTT Configuration Panel */}
-        <div className="bg-stone-900 text-stone-200 rounded-xl p-3.5 font-mono text-xs space-y-2">
-          <div className="flex items-center justify-between text-emerald-400 font-semibold font-sans">
+        {/* Wokwi & MQTT Configuration Panel (Toggleable / Can be hidden) */}
+        <div className="pt-1">
+          <button
+            onClick={() => setShowConfig(!showConfig)}
+            className="flex items-center justify-between w-full px-3 py-2 bg-stone-100 hover:bg-stone-200/80 rounded-xl text-xs font-semibold text-stone-700 transition-colors cursor-pointer border border-stone-200"
+          >
             <span className="flex items-center gap-1.5">
-              <Radio className="w-3.5 h-3.5" />
-              <span>Wokwi MQTT Telemetry Config</span>
+              <Radio className="w-3.5 h-3.5 text-emerald-700" />
+              <span>Wokwi MQTT Setup & ESP32 Code</span>
             </span>
-          </div>
-
-          <div className="bg-stone-950 p-2.5 rounded text-[11px] text-stone-300 space-y-1.5 border border-stone-800">
-            <div className="flex justify-between items-center">
-              <span className="text-stone-400">Broker:</span>
-              <span className="text-emerald-400 font-bold">broker.hivemq.com:1883</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-stone-400">Topic:</span>
-              <span className="text-amber-300 font-mono">sakahanda/c66bdcde/sensor</span>
-            </div>
-            <div className="flex justify-between items-center">
-              <span className="text-stone-400">Payload:</span>
-              <span className="text-blue-300 font-mono">{'{"raw": 2855, "moisture": 70.0}'}</span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2 pt-1 font-sans">
-            <button
-              onClick={copyWokwiMqttCode}
-              className="text-xs bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer shadow-2xs"
-            >
-              {copiedMqtt ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedMqtt ? 'Na-kopya ang Wokwi Code!' : 'Kopyahin ang ESP32 Code'}</span>
-            </button>
-
-            {/* USB WebSerial Direct Connect Button for Hardware */}
-            <button
-              onClick={serialConnected ? handleDisconnectUsbSerial : handleConnectUsbSerial}
-              className={`text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs ${
-                serialConnected
-                  ? 'bg-amber-600 hover:bg-amber-700 text-white'
-                  : 'bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700'
-              }`}
-            >
-              <Usb className="w-3.5 h-3.5" />
-              <span>{serialConnected ? 'Disconnect USB' : 'Connect Real USB ESP32'}</span>
-            </button>
-          </div>
+            <span className="flex items-center text-[11px] text-stone-500 font-normal">
+              {showConfig ? (
+                <>
+                  <span className="mr-1">Itago (Hide)</span>
+                  <ChevronUp className="w-3.5 h-3.5" />
+                </>
+              ) : (
+                <>
+                  <span className="mr-1">Ipakita (Show config)</span>
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </>
+              )}
+            </span>
+          </button>
         </div>
+
+        {showConfig && (
+          <div className="bg-stone-900 text-stone-200 rounded-xl p-3.5 font-mono text-xs space-y-2 animate-in fade-in duration-200">
+            <div className="flex items-center justify-between text-emerald-400 font-semibold font-sans">
+              <span className="flex items-center gap-1.5">
+                <Radio className="w-3.5 h-3.5" />
+                <span>Wokwi MQTT Telemetry Config</span>
+              </span>
+            </div>
+
+            <div className="bg-stone-950 p-2.5 rounded text-[11px] text-stone-300 space-y-1.5 border border-stone-800">
+              <div className="flex justify-between items-center">
+                <span className="text-stone-400">Broker:</span>
+                <span className="text-emerald-400 font-bold">broker.hivemq.com:1883</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-stone-400">Topic:</span>
+                <span className="text-amber-300 font-mono">sakahanda/c66bdcde/sensor</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-stone-400">Payload:</span>
+                <span className="text-blue-300 font-mono">{'{"raw": 2855, "moisture": 70.0}'}</span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1 font-sans">
+              <button
+                onClick={copyWokwiMqttCode}
+                className="text-xs bg-emerald-700 hover:bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              >
+                {copiedMqtt ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                <span>{copiedMqtt ? 'Na-kopya ang Wokwi Code!' : 'Kopyahin ang ESP32 Code'}</span>
+              </button>
+
+              {/* USB WebSerial Direct Connect Button for Hardware */}
+              <button
+                onClick={serialConnected ? handleDisconnectUsbSerial : handleConnectUsbSerial}
+                className={`text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs ${
+                  serialConnected
+                    ? 'bg-amber-600 hover:bg-amber-700 text-white'
+                    : 'bg-stone-800 hover:bg-stone-700 text-stone-200 border border-stone-700'
+                }`}
+              >
+                <Usb className="w-3.5 h-3.5" />
+                <span>{serialConnected ? 'Disconnect USB' : 'Connect Real USB ESP32'}</span>
+              </button>
+            </div>
+          </div>
+        )}
 
         {serialConnected && (
           <div className="text-xs text-emerald-800 bg-emerald-50 border border-emerald-200 p-2 rounded-lg flex items-center gap-1.5 font-medium">
