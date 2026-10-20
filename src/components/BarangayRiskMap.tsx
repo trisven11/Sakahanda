@@ -119,37 +119,53 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
             <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
               <rect x="0" y="0" width="100" height="100" fill="#f8fafc" />
 
-              {/* Topography contours */}
+              {/* Neighboring boundary labels based on Morong Political Map */}
+              <text x="14" y="10" fill="#94a3b8" fontSize="2.8" fontWeight="bold">TERESA, RIZAL</text>
+              <text x="75" y="8" fill="#94a3b8" fontSize="2.8" fontWeight="bold">TANAY, RIZAL</text>
+              <text x="76" y="58" fill="#94a3b8" fontSize="2.8" fontWeight="bold">BARAS, RIZAL</text>
+              <text x="6" y="74" fill="#94a3b8" fontSize="2.8" fontWeight="bold">BINANGONAN</text>
+              <text x="16" y="96" fill="#94a3b8" fontSize="2.8" fontWeight="bold">CARDONA, RIZAL</text>
+
+              {/* Simplified Morong geographic boundary outline */}
               <path
-                d="M 10,20 Q 35,10 60,25 T 95,15 L 95,90 L 5,90 Z"
-                fill="#f1f5f9"
-                opacity="0.7"
-              />
-              <path
-                d="M 20,40 Q 50,30 75,45 T 95,40 L 95,90 L 20,90 Z"
-                fill="#e2e8f0"
-                opacity="0.4"
+                d="M 68,3 L 73,7 L 72,16 L 76,26 L 75,44 L 72,58 L 74,62 L 70,72 L 71,79 L 68,88 L 65,92 L 58,85 L 53,88 L 47,88 L 38,91 L 34,83 L 31,70 L 33,63 L 30,64 L 32,58 L 38,55 L 43,51 L 49,43 L 53,27 L 61,26 L 64,13 L 64,8 Z"
+                fill="#f8fafc"
+                stroke="#cbd5e1"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
               />
 
-              {/* Ilog Morong (Morong River) flowing from San Guillermo uplands to Laguna de Bay */}
+              {/* Internal boundary separation lines */}
+              {/* Lagundi / Maybancal boundary */}
+              <path d="M 60,26 L 62,38 L 60,54 L 69,57" fill="none" stroke="#e2e8f0" strokeWidth="0.8" strokeDasharray="1,1" />
+              {/* San Guillermo / Maybancal-San Jose boundary */}
+              <path d="M 49,43 L 48,56 L 44,76 L 35,76" fill="none" stroke="#e2e8f0" strokeWidth="0.8" strokeDasharray="1,1" />
+              {/* Bombongan boundary */}
+              <path d="M 35,76 L 48,78 L 56,87" fill="none" stroke="#e2e8f0" strokeWidth="0.8" strokeDasharray="1,1" />
+              {/* San Pedro / Poblacion coastal */}
+              <path d="M 50,73 L 61,72 L 68,78" fill="none" stroke="#e2e8f0" strokeWidth="0.8" strokeDasharray="1,1" />
+
+              {/* Ilog Morong (Morong River) flowing from Teresa / San Guillermo / Maybancal down between San Jose and Can-Cal-Lan to Laguna de Bay */}
               <path
-                d="M 68,16 C 64,28 60,42 52,54 C 48,64 43,74 42,86"
+                d="M 58,18 C 56,32 54,46 51,60 C 49,70 54,78 57,88"
                 fill="none"
-                stroke="#93c5fd"
-                strokeWidth="2.5"
+                stroke="#60a5fa"
+                strokeWidth="2.2"
                 strokeLinecap="round"
-                strokeDasharray="1,0.5"
               />
               <path
-                d="M 62,66 Q 52,72 42,76"
+                d="M 62,48 Q 54,62 51,68"
                 fill="none"
-                stroke="#bfdbfe"
-                strokeWidth="1.5"
+                stroke="#93c5fd"
+                strokeWidth="1.4"
                 strokeLinecap="round"
               />
 
               {/* Laguna de Bay at bottom */}
-              <rect x="0" y="86" width="100" height="14" fill="#bae6fd" />
+              <path
+                d="M 0,88 Q 30,86 65,92 L 72,96 L 100,96 L 100,100 L 0,100 Z"
+                fill="#bae6fd"
+              />
               <text
                 x="92"
                 y="95"
