@@ -30,18 +30,18 @@ export const Header: React.FC<HeaderProps> = ({
   currentTown,
 }) => {
   return (
-    <header className="bg-white/95 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30 shadow-2xs">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14 sm:h-16 gap-2">
+    <header className="bg-white/95 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30 shadow-2xs w-full overflow-hidden">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-2">
           {/* Logo & Municipal Identity */}
-          <div className="flex items-center space-x-2 sm:space-x-2.5 select-none">
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5 select-none min-w-0">
             <div 
-              className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 flex items-center justify-center text-white shadow-xs cursor-pointer"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 flex items-center justify-center text-white shadow-xs cursor-pointer shrink-0"
               onClick={() => setActiveTab('overview')}
             >
               <Sprout className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-300" />
             </div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center space-x-1.5">
                 <span 
                   className="text-base sm:text-xl font-bold tracking-tight text-stone-900 font-serif cursor-pointer"
@@ -58,9 +58,9 @@ export const Header: React.FC<HeaderProps> = ({
                   <span className="font-bold">{currentTown?.fullTitle || 'Morong, Rizal'}</span>
                 </span>
               </div>
-              <p className="text-[10px] sm:text-xs text-stone-500 font-medium truncate max-w-[180px] sm:max-w-none">
+              <p className="text-[10px] sm:text-xs text-stone-500 font-medium truncate max-w-[130px] sm:max-w-none">
                 <span className="font-semibold text-emerald-800">MAO {currentTown?.name || 'Morong'} · </span>
-                Bantay-Tubig sa Palayan
+                Bantay-Tubig
               </p>
             </div>
           </div>
@@ -100,8 +100,8 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
           </nav>
 
-          {/* Right Action Icons (Responsive) */}
-          <div className="flex items-center space-x-1.5 sm:space-x-2">
+          {/* Right Action Icons (Responsive & Compact) */}
+          <div className="flex items-center space-x-1 sm:space-x-2 shrink-0">
             {/* Real Phone SMS trigger */}
             <button
               onClick={onOpenLiveSmsModal}
@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenMultiplayerModal}
               title="Live QR Sync"
-              className="flex items-center space-x-1 text-xs font-medium px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer"
+              className="flex items-center space-x-1 text-xs font-medium px-1.5 sm:px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Sound Toggle */}
             <button
               onClick={() => setSoundEnabled(!soundEnabled)}
-              className="p-1.5 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
+              className="p-1 sm:p-1.5 rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100 transition-colors"
               aria-label="Toggle sound"
               title={soundEnabled ? 'Alert chimes enabled' : 'Alert chimes muted'}
             >

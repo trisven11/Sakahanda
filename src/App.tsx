@@ -98,7 +98,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col font-sans selection:bg-emerald-200 selection:text-emerald-950">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#faf8f5] text-stone-900 flex flex-col font-sans selection:bg-emerald-200 selection:text-emerald-950">
       {/* Header */}
       <Header
         activeTab={activeTab}
@@ -121,7 +121,7 @@ export default function App() {
       />
 
       {/* Main Body with bottom padding for mobile navigation */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 pb-24 md:pb-8 space-y-4 sm:space-y-5">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-5 pb-24 md:pb-8 space-y-3 sm:space-y-5 overflow-x-hidden">
         {/* TAB 1: OVERVIEW (Command Center) */}
         {activeTab === 'overview' && (
           <div className="space-y-4">
