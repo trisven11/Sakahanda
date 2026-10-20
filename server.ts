@@ -71,7 +71,9 @@ const wss = new WebSocketServer({ server: httpServer });
 // In-memory Authoritative State
 let currentMoisturePct = 70.0;
 let currentRawAdc = 2855;
-let sensorOnline = true;
+// Track dynamic real-time sensor online status (turns offline if no Wokwi/ESP32 packet in 25s)
+let sensorOnline = false;
+let lastSensorPacketTime = 0;
 
 // SakaHanda is scoped to a single municipality: Morong, Rizal
 const currentTown: TownConfig = JSON.parse(JSON.stringify(MORONG_TOWN));
@@ -298,6 +300,7 @@ function applySensorReading(moisturePct: number, rawAdc?: number) {
   // Linear calibration: 70% ~ 2855, 50% ~ 2050, 35% ~ 1450
   currentRawAdc = rawAdc ?? Math.round(1450 + (currentMoisturePct - 35) * ((2855 - 1450) / 35));
   sensorOnline = true;
+  lastSensorPacketTime = Date.now();
 
   const reading: SensorReading = {
     id: `sr-${Date.now()}`,
@@ -362,7 +365,8 @@ try {
 function resetDemoState() {
   currentMoisturePct = 70.0;
   currentRawAdc = 2855;
-  sensorOnline = true;
+  sensorOnline = false;
+  lastSensorPacketTime = 0;
   stateMachine = {
     currentLevel: 'LIGTAS',
     previousLevel: 'LIGTAS',
@@ -636,29 +640,14 @@ app.get('/api/forecast', async (req: Request, res: Response) => {
   res.json({ forecast, source: 'fallback' });
 });
 
-// Periodic sensor heartbeat reading (every 10s) to simulate live ESP32 in demo
+// Check sensor timeout: if no real packet received within 25 seconds, mark sensor as OFFLINE
 setInterval(() => {
-  // Minor natural fluctuations (±0.2%)
-  const jitter = (Math.random() - 0.5) * 0.4;
-  const newMoisture = Math.max(0, Math.min(100, Math.round((currentMoisturePct + jitter) * 10) / 10));
-  const rawJitter = Math.round((Math.random() - 0.5) * 8);
-
-  const reading: SensorReading = {
-    id: `sr-${Date.now()}`,
-    sensorId: currentTown.sensorId || 'ESP32-NODE-01',
-    moisturePct: newMoisture,
-    raw: currentRawAdc + rawJitter,
-    recordedAt: getPHTTimeString(true),
-  };
-  sensorHistory.push(reading);
-  if (sensorHistory.length > 20) sensorHistory.shift();
-
-  broadcast({
-    type: 'reading_added',
-    reading,
-    state: getFullAppState(),
-  });
-}, 10000);
+  const isExpired = Date.now() - lastSensorPacketTime > 25000;
+  if (sensorOnline && isExpired) {
+    sensorOnline = false;
+    broadcastState();
+  }
+}, 5000);
 
 // Initial calculation on start
 recalculateState();

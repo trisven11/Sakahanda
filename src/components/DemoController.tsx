@@ -13,6 +13,7 @@ import {
 
 interface DemoControllerProps {
   currentMoisture: number;
+  sensorOnline?: boolean;
   onSetMoisture: (pct: number) => void;
   onPreset: (type: 'wet' | 'dry' | 'bone_dry') => void;
   onReset: () => void;
@@ -20,6 +21,7 @@ interface DemoControllerProps {
 
 export const DemoController: React.FC<DemoControllerProps> = ({
   currentMoisture,
+  sensorOnline = false,
   onSetMoisture,
   onPreset,
   onReset,
@@ -162,10 +164,17 @@ void loop() {
         </div>
 
         <div className="flex items-center space-x-1.5 self-start sm:self-auto">
-          <span className="inline-flex items-center space-x-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1" />
-            Wokwi Live Receiver Active
-          </span>
+          {sensorOnline || serialConnected ? (
+            <span className="inline-flex items-center space-x-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1" />
+              Wokwi / Hardware Connected
+            </span>
+          ) : (
+            <span className="inline-flex items-center space-x-1 text-[11px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-1 rounded-full border border-stone-200">
+              <span className="w-2 h-2 rounded-full bg-stone-400 mr-1" />
+              Waiting for Wokwi Simulation
+            </span>
+          )}
         </div>
       </div>
 

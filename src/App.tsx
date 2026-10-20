@@ -146,9 +146,10 @@ export default function App() {
                   sensorId={state.currentTown?.sensorId}
                 />
 
-                {/* 3 Vital Points Quick Controller (Full Manual Control) */}
+                {/* IoT Sensor Controller & Receiver */}
                 <DemoController
                   currentMoisture={state.station.moisturePct}
+                  sensorOnline={state.station.sensorOnline}
                   onSetMoisture={setSensor}
                   onPreset={triggerPreset}
                   onReset={resetDemo}
