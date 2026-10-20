@@ -1,0 +1,310 @@
+import React, { useState } from 'react';
+import { Barangay, Farmer, RiskLevel, TownConfig } from '../types/index.ts';
+import { MapPin, Radio, Layers, ListFilter } from 'lucide-react';
+
+interface BarangayRiskMapProps {
+  barangays: Barangay[];
+  farmers: Farmer[];
+  selectedBarangayCode: string;
+  onSelectBarangay: (code: string) => void;
+  currentTown?: TownConfig;
+}
+
+export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
+  barangays,
+  farmers,
+  selectedBarangayCode,
+  onSelectBarangay,
+  currentTown,
+}) => {
+  const [mapMode, setMapMode] = useState<'schematic' | 'satellite'>('schematic');
+  const [mobileTab, setMobileTab] = useState<'map' | 'list'>('map');
+
+  const totalFarmers = farmers.length;
+  const townName = currentTown?.name || 'Morong';
+  const townFull = currentTown?.fullTitle || 'Morong, Rizal';
+  const lat = currentTown?.lat ?? 14.5126;
+  const lng = currentTown?.lng ?? 121.2384;
+
+  const getColorClasses = (level: RiskLevel) => {
+    switch (level) {
+      case 'KRITIKAL':
+        return {
+          fill: '#ef4444',
+          stroke: '#dc2626',
+          bg: 'bg-red-500',
+          badgeBg: 'bg-red-100 text-red-900 border-red-300',
+          ring: 'ring-red-400',
+        };
+      case 'BANTAYAN':
+        return {
+          fill: '#f59e0b',
+          stroke: '#d97706',
+          bg: 'bg-amber-400',
+          badgeBg: 'bg-amber-100 text-amber-900 border-amber-300',
+          ring: 'ring-amber-300',
+        };
+      case 'LIGTAS':
+      default:
+        return {
+          fill: '#22c55e',
+          stroke: '#16a34a',
+          bg: 'bg-emerald-400',
+          badgeBg: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          ring: 'ring-emerald-300',
+        };
+    }
+  };
+
+  return (
+    <div className="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs">
+      {/* Header */}
+      <div className="flex items-center justify-between mb-3">
+        <div>
+          <div className="flex items-center space-x-2">
+            <h2 className="text-sm font-bold text-stone-900 uppercase tracking-wide font-serif">
+              Mapa ng Panganib sa {townName}
+            </h2>
+          </div>
+          <p className="text-xs text-stone-500 font-medium">
+            {totalFarmers} magsasaka sa {barangays.length} barangay · {townFull}
+          </p>
+        </div>
+
+        {/* Desktop Schematic / OSM Toggle */}
+        <div className="flex items-center space-x-1 text-[11px] bg-stone-100 p-0.5 rounded-lg border border-stone-200">
+          <button
+            onClick={() => setMapMode('schematic')}
+            className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
+              mapMode === 'schematic' ? 'bg-white shadow-2xs text-stone-800' : 'text-stone-500'
+            }`}
+          >
+            Schematic
+          </button>
+          <button
+            onClick={() => setMapMode('satellite')}
+            className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
+              mapMode === 'satellite' ? 'bg-white shadow-2xs text-stone-800' : 'text-stone-500'
+            }`}
+          >
+            OSM
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile-Only Tab Switcher to prevent clutter */}
+      <div className="flex sm:hidden items-center justify-between mb-2.5 bg-stone-100 p-1 rounded-xl border border-stone-200">
+        <button
+          onClick={() => setMobileTab('map')}
+          className={`flex-1 py-1 text-xs font-semibold rounded-lg transition-all ${
+            mobileTab === 'map' ? 'bg-white text-stone-900 shadow-2xs' : 'text-stone-500'
+          }`}
+        >
+          Tingnan ang Mapa
+        </button>
+        <button
+          onClick={() => setMobileTab('list')}
+          className={`flex-1 py-1 text-xs font-semibold rounded-lg transition-all ${
+            mobileTab === 'list' ? 'bg-white text-stone-900 shadow-2xs' : 'text-stone-500'
+          }`}
+        >
+          Listahan ({barangays.length})
+        </button>
+      </div>
+
+      {/* Map Graphic Container */}
+      <div className={`${mobileTab === 'list' ? 'hidden sm:block' : 'block'}`}>
+        <div className="relative w-full h-52 sm:h-64 rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-2.5 select-none shadow-inner">
+          {mapMode === 'schematic' ? (
+            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <rect x="0" y="0" width="100" height="100" fill="#f8fafc" />
+
+              {/* Topography contours */}
+              <path
+                d="M 10,20 Q 35,10 60,25 T 95,15 L 95,90 L 5,90 Z"
+                fill="#f1f5f9"
+                opacity="0.7"
+              />
+              <path
+                d="M 20,40 Q 50,30 75,45 T 95,40 L 95,90 L 20,90 Z"
+                fill="#e2e8f0"
+                opacity="0.4"
+              />
+
+              {/* Ilog Morong (Morong River) flowing from San Guillermo uplands to Laguna de Bay */}
+              <path
+                d="M 68,16 C 64,28 60,42 52,54 C 48,64 43,74 42,86"
+                fill="none"
+                stroke="#93c5fd"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray="1,0.5"
+              />
+              <path
+                d="M 62,66 Q 52,72 42,76"
+                fill="none"
+                stroke="#bfdbfe"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+
+              {/* Laguna de Bay at bottom */}
+              <rect x="0" y="86" width="100" height="14" fill="#bae6fd" />
+              <text
+                x="92"
+                y="95"
+                textAnchor="end"
+                fill="#0369a1"
+                fontSize="3.2"
+                fontFamily="sans-serif"
+                fontStyle="italic"
+                fontWeight="600"
+              >
+                Laguna de Bay
+              </text>
+
+              {/* Barangay Node Markers */}
+              {barangays.map((b) => {
+                const colors = getColorClasses(b.riskLevel);
+                const isSelected = selectedBarangayCode === b.psgcCode;
+
+                return (
+                  <g
+                    key={b.psgcCode}
+                    onClick={() => onSelectBarangay(b.psgcCode)}
+                    className="cursor-pointer group"
+                  >
+                    {/* Pulsing ring for reference sensor station */}
+                    {b.hasSensor && (
+                      <circle
+                        cx={b.gridX}
+                        cy={b.gridY}
+                        r="7.5"
+                        fill={colors.fill}
+                        opacity="0.25"
+                        className="animate-ping"
+                      />
+                    )}
+
+                    {/* Highlight ring if selected */}
+                    {isSelected && (
+                      <circle
+                        cx={b.gridX}
+                        cy={b.gridY}
+                        r="6.5"
+                        fill="none"
+                        stroke="#1e293b"
+                        strokeWidth="0.8"
+                        strokeDasharray="1,1"
+                      />
+                    )}
+
+                    {/* Main Node Circle */}
+                    <circle
+                      cx={b.gridX}
+                      cy={b.gridY}
+                      r="4.2"
+                      fill={colors.fill}
+                      stroke="#ffffff"
+                      strokeWidth="1"
+                      className="transition-transform group-hover:scale-125 origin-center"
+                    />
+
+                    {/* Node Name Label */}
+                    <text
+                      x={b.gridX + (b.gridX > 60 ? 5.5 : -5.5)}
+                      y={b.gridY + 1.2}
+                      textAnchor={b.gridX > 60 ? 'start' : 'end'}
+                      fill="#1e293b"
+                      fontSize="3.4"
+                      fontFamily="sans-serif"
+                      fontWeight={b.hasSensor || isSelected ? '700' : '500'}
+                    >
+                      {b.name}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          ) : (
+            <div className="w-full h-full relative">
+              <iframe
+                title={`${townFull} OpenStreetMap`}
+                className="w-full h-full border-0 pointer-events-none"
+                src={`https://www.openstreetmap.org/export/embed.html?bbox=${(lng - 0.05).toFixed(4)}%2C${(lat - 0.04).toFixed(4)}%2C${(lng + 0.05).toFixed(4)}%2C${(lat + 0.04).toFixed(4)}&layer=mapnik&marker=${lat.toFixed(4)}%2C${lng.toFixed(4)}`}
+              />
+              <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-xs px-2 py-1 rounded text-[10px] font-semibold text-stone-800 shadow-xs border border-stone-200">
+                📍 {townFull} ({lat.toFixed(4)}° N, {lng.toFixed(4)}° E)
+              </div>
+            </div>
+          )}
+        </div>
+        <p className="text-[10px] text-stone-400 mb-3 italic">
+          I-tap ang alinmang barangay node upang tingnan ang kalagayan.
+        </p>
+      </div>
+
+      {/* Barangay List */}
+      <div className={`divide-y divide-stone-100 ${mobileTab === 'map' ? 'hidden sm:block' : 'block'}`}>
+        {barangays.map((b) => {
+          const colors = getColorClasses(b.riskLevel);
+          const isSelected = selectedBarangayCode === b.psgcCode;
+          const count = farmers.filter(
+            (f) => f.barangayCode === b.psgcCode || f.barangayName.toLowerCase() === b.name.toLowerCase()
+          ).length;
+
+          return (
+            <div
+              key={b.psgcCode}
+              onClick={() => onSelectBarangay(b.psgcCode)}
+              className={`py-2 px-2.5 rounded-xl cursor-pointer transition-colors flex items-center justify-between ${
+                isSelected ? 'bg-stone-100/90 font-medium' : 'hover:bg-stone-50'
+              }`}
+            >
+              <div>
+                <div className="flex items-center space-x-1.5">
+                  <span className="text-xs font-bold text-stone-900">
+                    Brgy {b.name}
+                  </span>
+                  {b.hasSensor && (
+                    <span className="inline-flex items-center text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold">
+                      <Radio className="w-2.5 h-2.5 mr-0.5 animate-pulse text-emerald-600" />
+                      sensor
+                    </span>
+                  )}
+                </div>
+                <div className="text-[11px] text-stone-500">
+                  {count} magsasaka · {b.statusNote}
+                </div>
+                {isSelected && (b.hectares || b.crops || b.irrigationSource || b.activeSitios) && (
+                  <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5 text-[10.5px] text-stone-600">
+                    {b.hectares && (
+                      <div><span className="font-semibold text-stone-800">Sakahan:</span> {b.hectares}</div>
+                    )}
+                    {b.crops && (
+                      <div><span className="font-semibold text-stone-800">Pananim:</span> {b.crops}</div>
+                    )}
+                    {b.irrigationSource && (
+                      <div><span className="font-semibold text-stone-800">Patubig:</span> {b.irrigationSource}</div>
+                    )}
+                    {b.activeSitios && (
+                      <div><span className="font-semibold text-stone-800">Sitio/Purok:</span> {b.activeSitios}</div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <span
+                  className={`text-[10px] font-bold px-2 py-0.5 rounded-md border uppercase tracking-wider ${colors.badgeBg}`}
+                >
+                  {b.riskLevel}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
