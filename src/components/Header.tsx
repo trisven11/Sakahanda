@@ -9,7 +9,7 @@ interface HeaderProps {
   clientCount: number;
   soundEnabled: boolean;
   setSoundEnabled: (v: boolean) => void;
-  onOpenMultiplayerModal: () => void;
+  onOpenMultiplayerModal?: () => void;
   onOpenAlertHistory: () => void;
   alertHistoryCount: number;
   onOpenLiveSmsModal?: () => void;
@@ -23,7 +23,6 @@ export const Header: React.FC<HeaderProps> = ({
   clientCount,
   soundEnabled,
   setSoundEnabled,
-  onOpenMultiplayerModal,
   onOpenAlertHistory,
   alertHistoryCount,
   currentTown,
@@ -141,20 +140,6 @@ export const Header: React.FC<HeaderProps> = ({
                   {alertHistoryCount}
                 </span>
               )}
-            </button>
-
-            {/* Multiplayer / Live Sync Badge */}
-            <button
-              onClick={onOpenMultiplayerModal}
-              title="Live QR Sync"
-              className="flex items-center space-x-1 text-xs font-medium px-1.5 sm:px-2 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-colors cursor-pointer"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              <span className="hidden sm:inline">Sync</span>
-              <span className="font-mono bg-emerald-200/70 px-1 rounded text-[10px]">{clientCount}</span>
             </button>
 
             {/* Sound Toggle */}

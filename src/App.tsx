@@ -241,14 +241,6 @@ export default function App() {
         onClose={() => setLiveSmsModalOpen(false)}
       />
 
-      {/* Real-time Multiplayer & Live Demo Modal */}
-      <MultiplayerModal
-        isOpen={multiplayerModalOpen}
-        onClose={() => setMultiplayerModalOpen(false)}
-        clientCount={state.activeClientsCount}
-        connected={connected}
-      />
-
       {/* Alert History & High-Risk Event Log Drawer / Modal */}
       <AlertHistoryLog
         isOpen={alertHistoryOpen}
