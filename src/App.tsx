@@ -146,15 +146,6 @@ export default function App() {
                   sensorId={state.currentTown?.sensorId}
                 />
 
-                {/* IoT Sensor Controller & Receiver */}
-                <DemoController
-                  currentMoisture={state.station.moisturePct}
-                  sensorOnline={state.station.sensorOnline}
-                  onSetMoisture={setSensor}
-                  onPreset={triggerPreset}
-                  onReset={resetDemo}
-                />
-
                 {/* 10-day Open-Meteo Forecast Strip */}
                 <ForecastStrip forecast={state.forecast} />
 
@@ -162,6 +153,15 @@ export default function App() {
                 <SensorReadingsChart
                   readings={state.sensorHistory}
                   currentMoisture={state.station.moisturePct}
+                />
+
+                {/* IoT Sensor Controller & Receiver (Nasa pinakababa) */}
+                <DemoController
+                  currentMoisture={state.station.moisturePct}
+                  sensorOnline={state.station.sensorOnline}
+                  onSetMoisture={setSensor}
+                  onPreset={triggerPreset}
+                  onReset={resetDemo}
                 />
               </div>
 
