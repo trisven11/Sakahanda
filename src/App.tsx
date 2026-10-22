@@ -120,10 +120,10 @@ export default function App() {
       />
 
       {/* Main Body with bottom padding for mobile navigation */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-5 pb-24 md:pb-8 space-y-3 sm:space-y-5 overflow-x-hidden">
+      <main className="flex-1 w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 pb-20 md:pb-6 space-y-2.5 sm:space-y-3 overflow-x-hidden">
         {/* TAB 1: OVERVIEW (Command Center) */}
         {activeTab === 'overview' && (
-          <div className="space-y-4">
+          <div className="space-y-2.5 sm:space-y-3">
             {/* PAGASA El Niño Top Advisory Banner */}
             <PAGASABanner />
 
@@ -135,7 +135,7 @@ export default function App() {
             />
 
             {/* Responsive 3-Column Core Grid (Mobile-first prioritized order) */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-3.5 items-start">
               {/* Left Column on Desktop -> SECOND on Mobile (Barangay Risk Map - Balanced Width) */}
               <div className="lg:col-span-4 xl:col-span-4 order-2 lg:order-1">
                 <BarangayRiskMap
@@ -148,7 +148,7 @@ export default function App() {
               </div>
 
               {/* Center Column on Desktop -> FIRST on Mobile! (Reference Station & Controls) */}
-              <div className="lg:col-span-5 xl:col-span-5 space-y-4 order-1 lg:order-2">
+              <div className="lg:col-span-5 xl:col-span-5 space-y-3 order-1 lg:order-2">
                 {/* Reference Station Card (Hero Gauge) */}
                 <ReferenceStationCard
                   station={state.station}
@@ -177,7 +177,7 @@ export default function App() {
               </div>
 
               {/* Right Column on Desktop -> THIRD on Mobile (SMS Outbox & Farmer Phone) */}
-              <div className="lg:col-span-3 xl:col-span-3 space-y-4 order-3 lg:order-3">
+              <div className="lg:col-span-3 xl:col-span-3 space-y-3 order-3 lg:order-3">
                 {/* Farmer's Phone Interactive Preview */}
                 <FarmerPhoneWidget
                   messages={state.smsOutbox}

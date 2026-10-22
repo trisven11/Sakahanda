@@ -58,16 +58,16 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200/80 p-4 shadow-xs">
+    <div className="bg-white rounded-2xl border border-stone-200/80 p-3 sm:p-3.5 shadow-xs">
       {/* Header */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between mb-2">
         <div>
           <div className="flex items-center space-x-2">
-            <h2 className="text-sm font-bold text-stone-900 uppercase tracking-wide font-serif">
+            <h2 className="text-xs sm:text-sm font-bold text-stone-900 uppercase tracking-wide font-serif">
               Mapa ng Panganib sa {townName}
             </h2>
           </div>
-          <p className="text-xs text-stone-500 font-medium">
+          <p className="text-[11px] text-stone-500 font-medium">
             {totalFarmers} magsasaka sa {barangays.length} barangay · {townFull}
           </p>
         </div>
@@ -97,7 +97,7 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
           <button
             onClick={() => setIsLargeView(!isLargeView)}
             title={isLargeView ? 'Ibalik sa standard na laki' : 'Palakihin pa ang mapa sa desktop'}
-            className="hidden sm:inline-flex items-center gap-1 text-[11px] bg-stone-100 hover:bg-stone-200/80 text-stone-700 px-2.5 py-1 rounded-lg border border-stone-200 font-medium transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1 text-[11px] bg-stone-100 hover:bg-stone-200/80 text-stone-700 px-2 py-0.5 rounded-lg border border-stone-200 font-medium transition-colors cursor-pointer"
           >
             {isLargeView ? (
               <>
@@ -115,7 +115,7 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
       </div>
 
       {/* Mobile-Only Tab Switcher to prevent clutter */}
-      <div className="flex sm:hidden items-center justify-between mb-2.5 bg-stone-100 p-1 rounded-xl border border-stone-200">
+      <div className="flex sm:hidden items-center justify-between mb-2 bg-stone-100 p-1 rounded-xl border border-stone-200">
         <button
           onClick={() => setMobileTab('map')}
           className={`flex-1 py-1 text-xs font-semibold rounded-lg transition-all ${
@@ -137,10 +137,10 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
       {/* Map Graphic Container */}
       <div className={`${mobileTab === 'list' ? 'hidden sm:block' : 'block'}`}>
         <div
-          className={`relative w-full rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-2.5 select-none shadow-inner transition-all duration-300 ${
+          className={`relative w-full rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-1.5 select-none shadow-inner transition-all duration-300 ${
             isLargeView
-              ? 'h-72 sm:h-80 lg:h-[460px] xl:h-[500px]'
-              : 'h-52 sm:h-64 lg:h-[330px] xl:h-[360px]'
+              ? 'h-64 sm:h-72 lg:h-[380px] xl:h-[420px]'
+              : 'h-48 sm:h-56 lg:h-[260px] xl:h-[290px]'
           }`}
         >
           {mapMode === 'schematic' ? (
@@ -292,15 +292,15 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
             </div>
           )}
         </div>
-        <p className="text-[10px] text-stone-400 mb-3 italic">
+        <p className="text-[10px] text-stone-400 mb-2 italic">
           I-tap ang alinmang barangay node upang tingnan ang kalagayan.
         </p>
       </div>
 
-      {/* Barangay List */}
+      {/* Barangay List (Compact 2-Column Grid on Desktop) */}
       <div
-        className={`divide-y divide-stone-100 max-h-[380px] overflow-y-auto pr-1 scrollbar-thin ${
-          mobileTab === 'map' ? 'hidden sm:block' : 'block'
+        className={`grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[220px] overflow-y-auto pr-1 scrollbar-thin ${
+          mobileTab === 'map' ? 'hidden sm:grid' : 'grid'
         }`}
       >
         {barangays.map((b) => {
@@ -314,49 +314,32 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
             <div
               key={b.psgcCode}
               onClick={() => onSelectBarangay(b.psgcCode)}
-              className={`py-2 px-2.5 rounded-xl cursor-pointer transition-colors flex items-center justify-between ${
-                isSelected ? 'bg-stone-100/90 font-medium' : 'hover:bg-stone-50'
+              className={`p-2 rounded-xl cursor-pointer transition-all border ${
+                isSelected
+                  ? 'bg-stone-100 border-stone-400 shadow-2xs ring-1 ring-stone-400'
+                  : 'bg-stone-50/70 hover:bg-stone-100/80 border-stone-200/80'
               }`}
             >
-              <div>
-                <div className="flex items-center space-x-1.5">
-                  <span className="text-xs font-bold text-stone-900">
+              <div className="flex items-center justify-between mb-0.5">
+                <div className="flex items-center space-x-1 min-w-0">
+                  <span className="text-xs font-bold text-stone-900 truncate">
                     Brgy {b.name}
                   </span>
                   {b.hasSensor && (
-                    <span className="inline-flex items-center text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold">
-                      <Radio className="w-2.5 h-2.5 mr-0.5 animate-pulse text-emerald-600" />
+                    <span className="inline-flex items-center text-[9px] bg-emerald-100 text-emerald-800 px-1 py-0.2 rounded font-semibold shrink-0">
+                      <Radio className="w-2 h-2 mr-0.5 animate-pulse text-emerald-600" />
                       sensor
                     </span>
                   )}
                 </div>
-                <div className="text-[11px] text-stone-500">
-                  {count} magsasaka · {b.statusNote}
-                </div>
-                {isSelected && (b.hectares || b.crops || b.irrigationSource || b.activeSitios) && (
-                  <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5 text-[10.5px] text-stone-600">
-                    {b.hectares && (
-                      <div><span className="font-semibold text-stone-800">Sakahan:</span> {b.hectares}</div>
-                    )}
-                    {b.crops && (
-                      <div><span className="font-semibold text-stone-800">Pananim:</span> {b.crops}</div>
-                    )}
-                    {b.irrigationSource && (
-                      <div><span className="font-semibold text-stone-800">Patubig:</span> {b.irrigationSource}</div>
-                    )}
-                    {b.activeSitios && (
-                      <div><span className="font-semibold text-stone-800">Sitio/Purok:</span> {b.activeSitios}</div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <div>
                 <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-md border uppercase tracking-wider ${colors.badgeBg}`}
+                  className={`text-[9px] font-bold px-1.5 py-0.2 rounded border uppercase tracking-wider shrink-0 ${colors.badgeBg}`}
                 >
                   {b.riskLevel}
                 </span>
+              </div>
+              <div className="text-[10px] text-stone-500 truncate">
+                {count} magsasaka · {b.hectares || b.statusNote}
               </div>
             </div>
           );

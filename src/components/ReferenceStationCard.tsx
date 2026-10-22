@@ -53,23 +53,23 @@ export const ReferenceStationCard: React.FC<ReferenceStationCardProps> = ({
   const status = getStatusDetails(station.currentLevel);
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-5 shadow-xs transition-all">
+    <div className="bg-white rounded-2xl border border-stone-200/80 p-3.5 sm:p-4 shadow-xs transition-all">
       {/* Top Station Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-stone-100 gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 mb-2.5 border-b border-stone-100 gap-1.5">
         <div>
           <div className="flex items-center space-x-2">
-            <h2 className="text-base sm:text-lg font-bold text-stone-900 tracking-tight font-serif">
+            <h2 className="text-sm sm:text-base font-bold text-stone-900 tracking-tight font-serif">
               Brgy {sensorBarangayName} · Reference Station
             </h2>
           </div>
-          <p className="text-xs text-stone-500 font-medium">
+          <p className="text-[11px] text-stone-500 font-medium">
             Palay (Mid-Season) · {farmerCount} rehistradong magsasaka sa estasyong ito
           </p>
         </div>
 
         <div className="flex items-center self-start sm:self-auto space-x-2">
           {station.sensorOnline ? (
-            <div className="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-full text-[11px] font-semibold border border-emerald-200/80">
+            <div className="inline-flex items-center space-x-1.5 bg-emerald-50 text-emerald-800 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold border border-emerald-200/80">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -77,7 +77,7 @@ export const ReferenceStationCard: React.FC<ReferenceStationCardProps> = ({
               <span>Wokwi / ESP32 Online</span>
             </div>
           ) : (
-            <div className="inline-flex items-center space-x-1.5 bg-stone-100 text-stone-600 px-2.5 py-1 rounded-full text-[11px] font-semibold border border-stone-300">
+            <div className="inline-flex items-center space-x-1.5 bg-stone-100 text-stone-600 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold border border-stone-300">
               <span className="w-2 h-2 rounded-full bg-stone-400 mr-0.5" />
               <span>Offline (Waiting for Wokwi)</span>
             </div>
@@ -95,7 +95,7 @@ export const ReferenceStationCard: React.FC<ReferenceStationCardProps> = ({
 
       {/* AWD Explainer Drawer (if toggled) */}
       {showAwdExplainer && (
-        <div className="mb-4 p-3.5 bg-emerald-50/80 rounded-xl border border-emerald-200 text-xs text-emerald-900 space-y-1.5 animate-in fade-in duration-200">
+        <div className="mb-3 p-3 bg-emerald-50/80 rounded-xl border border-emerald-200 text-xs text-emerald-900 space-y-1 animate-in fade-in duration-200">
           <div className="font-bold flex items-center gap-1.5">
             <Info className="w-4 h-4 text-emerald-700 shrink-0" />
             <span>Ang Agham ng Tubo ng AWD (Alternate Wetting & Drying - IRRI / PhilRice):</span>
@@ -107,11 +107,11 @@ export const ReferenceStationCard: React.FC<ReferenceStationCardProps> = ({
       )}
 
       {/* Main Core Display */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
         {/* Left: Giant Days Until Stress */}
-        <div className="md:col-span-7 space-y-2">
+        <div className="md:col-span-7 space-y-1.5">
           {/* Status Label */}
-          <div className="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-xs font-bold uppercase tracking-wider shadow-2xs">
+          <div className="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded-lg border text-xs font-bold uppercase tracking-wider shadow-2xs">
             <span className={`inline-flex items-center px-2 py-0.5 rounded-md ${status.badgeColor}`}>
               {station.currentLevel === 'KRITIKAL' ? (
                 <AlertTriangle className="w-3.5 h-3.5 mr-1" />
@@ -125,15 +125,15 @@ export const ReferenceStationCard: React.FC<ReferenceStationCardProps> = ({
           </div>
 
           {/* Big Number & Days Label */}
-          <div className="flex items-baseline space-x-3 pt-1">
-            <span className={`text-5xl sm:text-6xl font-black tracking-tight font-mono ${status.numberColor}`}>
+          <div className="flex items-baseline space-x-2.5 pt-0.5">
+            <span className={`text-4xl sm:text-5xl font-black tracking-tight font-mono ${status.numberColor}`}>
               {station.daysUntilStress}
             </span>
             <div>
-              <div className="text-base sm:text-lg font-bold text-stone-900 leading-tight">
+              <div className="text-sm sm:text-base font-bold text-stone-900 leading-tight">
                 araw bago mag-water stress
               </div>
-              <p className="text-xs text-stone-600 mt-0.5 leading-relaxed max-w-sm">
+              <p className="text-[11px] text-stone-600 mt-0.5 leading-relaxed max-w-sm">
                 {status.subtext}
               </p>
             </div>
@@ -141,7 +141,7 @@ export const ReferenceStationCard: React.FC<ReferenceStationCardProps> = ({
         </div>
 
         {/* Right: Sensor Moisture & Depletion Metrics */}
-        <div className="md:col-span-5 bg-stone-50 rounded-xl p-3.5 border border-stone-200/80 space-y-3">
+        <div className="md:col-span-5 bg-stone-50 rounded-xl p-2.5 sm:p-3 border border-stone-200/80 space-y-2">
           {/* Soil Moisture */}
           <div>
             <div className="flex justify-between items-center text-xs text-stone-500 mb-1">

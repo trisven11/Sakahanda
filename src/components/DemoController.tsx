@@ -155,24 +155,24 @@ void loop() {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200/80 p-4 sm:p-5 shadow-xs">
+    <div className="bg-white rounded-2xl border border-stone-200/80 p-3 sm:p-3.5 shadow-xs">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-3 border-b border-stone-100 gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 mb-2 border-b border-stone-100 gap-1.5">
         <div className="flex items-center space-x-2">
           <Cpu className="w-4 h-4 text-emerald-800 shrink-0" />
-          <h3 className="text-sm font-bold text-stone-900 tracking-tight font-serif">
+          <h3 className="text-xs sm:text-sm font-bold text-stone-900 tracking-tight font-serif">
             IoT Sensor Integration (Wokwi & ESP32)
           </h3>
         </div>
 
         <div className="flex items-center space-x-1.5 self-start sm:self-auto">
           {sensorOnline || serialConnected ? (
-            <span className="inline-flex items-center space-x-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+            <span className="inline-flex items-center space-x-1 text-[10.5px] font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1" />
               Wokwi / Hardware Connected
             </span>
           ) : (
-            <span className="inline-flex items-center space-x-1 text-[11px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-1 rounded-full border border-stone-200">
+            <span className="inline-flex items-center space-x-1 text-[10.5px] font-semibold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-full border border-stone-200">
               <span className="w-2 h-2 rounded-full bg-stone-400 mr-1" />
               Waiting for Wokwi Simulation
             </span>
@@ -181,8 +181,8 @@ void loop() {
       </div>
 
       {/* Sensor Status & Live MQTT Instructions */}
-      <div className="space-y-3">
-        <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-3.5 space-y-2">
+      <div className="space-y-2">
+        <div className="bg-stone-50 border border-stone-200/80 rounded-xl p-2.5 sm:p-3 space-y-1.5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-stone-700">Kasalukuyang Antas mula sa Sensor:</span>
             <span className="font-mono text-xs font-bold text-emerald-800 bg-white px-2 py-0.5 rounded border border-stone-200">

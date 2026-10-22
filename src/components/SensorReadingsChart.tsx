@@ -19,19 +19,19 @@ export const SensorReadingsChart: React.FC<SensorReadingsChartProps> = ({
   const stressLinePct = 43.2;
 
   return (
-    <div className="bg-white rounded-lg border border-stone-200 p-4 shadow-xs">
+    <div className="bg-white rounded-xl border border-stone-200/80 p-3 sm:p-3.5 shadow-xs">
       {/* Header */}
-      <div className="flex items-center justify-between mb-2">
+      <div className="flex items-center justify-between mb-1.5">
         <div className="text-xs font-bold text-stone-900 tracking-tight">
           Sensor readings
         </div>
-        <div className="text-[11px] text-stone-500">
+        <div className="text-[10.5px] text-stone-500">
           every 10 s · latest on the right
         </div>
       </div>
 
       {/* Chart Canvas / SVG */}
-      <div className="relative h-28 sm:h-32 w-full pt-4 pb-2">
+      <div className="relative h-20 sm:h-24 w-full pt-3 pb-1.5">
         {/* Stress line horizontal marker */}
         <div
           className="absolute left-0 right-0 border-b border-dashed border-red-500 z-10 flex items-center justify-end pr-2"

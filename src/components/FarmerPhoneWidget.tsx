@@ -26,15 +26,15 @@ export const FarmerPhoneWidget: React.FC<FarmerPhoneWidgetProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-lg border border-stone-200 p-4 shadow-xs flex flex-col">
+    <div className="bg-white rounded-2xl border border-stone-200/80 p-3 sm:p-3.5 shadow-xs flex flex-col">
       {/* Widget Header */}
-      <div className="flex items-center justify-between border-b border-stone-100 pb-2 mb-3">
+      <div className="flex items-center justify-between border-b border-stone-100 pb-1.5 mb-2">
         <div>
           <h3 className="text-xs font-bold text-stone-900 tracking-tight flex items-center gap-1.5 uppercase">
             <Smartphone className="w-3.5 h-3.5 text-stone-600" />
             On the farmer's phone
           </h3>
-          <p className="text-[11px] text-stone-500">
+          <p className="text-[10.5px] text-stone-500">
             Real SMS preview (any basic phone)
           </p>
         </div>
@@ -46,17 +46,17 @@ export const FarmerPhoneWidget: React.FC<FarmerPhoneWidgetProps> = ({
         </button>
       </div>
 
-      {/* Realistic Mobile Phone Frame */}
-      <div className="w-full max-w-[340px] mx-auto bg-stone-900 rounded-[2.5rem] p-3 shadow-xl border-4 border-stone-800 relative select-none">
+      {/* Realistic Mobile Phone Frame (Compact) */}
+      <div className="w-full max-w-[320px] mx-auto bg-stone-900 rounded-[2rem] p-2.5 shadow-xl border-4 border-stone-800 relative select-none">
         {/* Notch / Speaker */}
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 w-24 h-4 bg-stone-900 rounded-b-xl z-20 flex items-center justify-center">
-          <div className="w-10 h-1 bg-stone-700 rounded-full"></div>
+        <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-stone-900 rounded-b-xl z-20 flex items-center justify-center">
+          <div className="w-8 h-1 bg-stone-700 rounded-full"></div>
         </div>
 
         {/* Screen */}
-        <div className="bg-stone-100 rounded-[2rem] overflow-hidden flex flex-col h-[420px] text-stone-900 relative">
+        <div className="bg-stone-100 rounded-[1.5rem] overflow-hidden flex flex-col h-[280px] sm:h-[300px] text-stone-900 relative">
           {/* Status Bar */}
-          <div className="h-6 bg-stone-200/70 px-5 pt-1.5 flex justify-between items-center text-[10px] font-semibold text-stone-600 z-10">
+          <div className="h-5 bg-stone-200/70 px-4 pt-1 flex justify-between items-center text-[9.5px] font-semibold text-stone-600 z-10">
             <span>3:44</span>
             <div className="flex items-center space-x-1">
               <span>●●●●</span>
@@ -66,36 +66,36 @@ export const FarmerPhoneWidget: React.FC<FarmerPhoneWidgetProps> = ({
           </div>
 
           {/* SMS App Header */}
-          <div className="bg-stone-100 border-b border-stone-200 px-3 py-2 flex items-center space-x-2 shrink-0">
-            <ChevronLeft className="w-5 h-5 text-stone-700" />
-            <div className="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
+          <div className="bg-stone-100 border-b border-stone-200 px-2.5 py-1.5 flex items-center space-x-1.5 shrink-0">
+            <ChevronLeft className="w-4 h-4 text-stone-700" />
+            <div className="w-7 h-7 rounded-full bg-emerald-800 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-2xs">
               SH
             </div>
             <div className="min-w-0">
               <div className="font-bold text-xs text-stone-900 leading-tight">
                 SakaHanda
               </div>
-              <div className="text-[10px] text-stone-500 leading-tight">
+              <div className="text-[9.5px] text-stone-500 leading-tight">
                 Text message · MAO {currentTown?.name || 'Morong'}
               </div>
             </div>
           </div>
 
           {/* Messages Scroll Area */}
-          <div className="flex-1 p-3 overflow-y-auto space-y-3 scrollbar-none">
+          <div className="flex-1 p-2.5 overflow-y-auto space-y-2 scrollbar-none">
             {/* Date divider */}
-            <div className="flex justify-center my-1">
-              <span className="bg-stone-200/80 text-stone-600 text-[10px] px-2.5 py-0.5 rounded-full font-medium">
+            <div className="flex justify-center my-0.5">
+              <span className="bg-stone-200/80 text-stone-600 text-[9.5px] px-2 py-0.5 rounded-full font-medium">
                 Lunes, Okt 5
               </span>
             </div>
 
             {messages.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-48 text-stone-400 text-xs text-center px-4">
-                <Smartphone className="w-8 h-8 text-stone-300 mb-1" />
-                <span className="font-medium">No messages</span>
-                <span className="text-[10px] text-stone-400 mt-1">
-                  Change soil sensor level to trigger an advisory text
+              <div className="flex flex-col items-center justify-center h-36 text-stone-400 text-xs text-center px-3">
+                <Smartphone className="w-6 h-6 text-stone-300 mb-1" />
+                <span className="font-medium text-[11px]">Walang mensahe</span>
+                <span className="text-[9.5px] text-stone-400 mt-0.5 leading-tight">
+                  Awtomatikong matatanggap dito ang alert SMS kapag may babala sa tubig
                 </span>
               </div>
             ) : (

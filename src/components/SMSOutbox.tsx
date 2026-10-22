@@ -18,15 +18,15 @@ export const SMSOutbox: React.FC<SMSOutboxProps> = ({ messages }) => {
   };
 
   return (
-    <div className="bg-white rounded-lg border border-stone-200 p-4 shadow-xs">
+    <div className="bg-white rounded-2xl border border-stone-200/80 p-3 sm:p-3.5 shadow-xs">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-stone-100 pb-2 mb-3">
+      <div className="flex items-center justify-between border-b border-stone-100 pb-1.5 mb-2">
         <div>
           <h3 className="text-xs font-bold text-stone-900 tracking-tight flex items-center gap-1.5 uppercase">
             <Send className="w-3.5 h-3.5 text-stone-600" />
             SMS outbox
           </h3>
-          <p className="text-[11px] text-stone-500">
+          <p className="text-[10.5px] text-stone-500">
             sent only when the level changes
           </p>
         </div>
@@ -77,7 +77,7 @@ export const SMSOutbox: React.FC<SMSOutboxProps> = ({ messages }) => {
           </p>
         </div>
       ) : (
-        <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1 scrollbar-thin">
+        <div className="space-y-2 max-h-44 sm:max-h-52 overflow-y-auto pr-1 scrollbar-thin">
           {messages.map((msg) => {
             const isSent = msg.status === 'sent';
             return (

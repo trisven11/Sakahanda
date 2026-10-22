@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
   }, []);
   return (
     <header className="bg-white/95 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30 shadow-2xs w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1720px] mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16 gap-1.5 sm:gap-2">
           {/* Logo & Municipal Identity */}
           <div className="flex items-center space-x-1.5 sm:space-x-2.5 select-none min-w-0">
