@@ -1,10 +1,10 @@
-import express, { Request, Response } from 'express';
+import express, { type Request, type Response } from 'express';
 import { createServer } from 'http';
 import { WebSocketServer, WebSocket } from 'ws';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import mqtt from 'mqtt';
-import {
+import type {
   AppState,
   Barangay,
   Farmer,
@@ -23,7 +23,7 @@ import {
 } from './src/data/seedData.ts';
 import {
   MORONG_TOWN,
-  TownConfig,
+  type TownConfig,
 } from './src/data/townPresets.ts';
 import {
   simulateWaterBalance,

@@ -1,4 +1,4 @@
-import { Barangay, Farmer, ForecastDay, SensorReading } from '../types/index.ts';
+import type { Barangay, Farmer, ForecastDay, SensorReading } from '../types/index.ts';
 import { MORONG_TOWN } from './townPresets.ts';
 
 export const INITIAL_BARANGAYS: Barangay[] = MORONG_TOWN.barangays;

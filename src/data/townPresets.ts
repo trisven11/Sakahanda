@@ -1,4 +1,4 @@
-import { Barangay, Farmer } from '../types/index.ts';
+import type { Barangay, Farmer } from '../types/index.ts';
 
 export interface TownConfig {
   id: string;
@@ -193,3 +193,10 @@ export const TOWN_PRESETS: TownConfig[] = [
 
 /** SakaHanda is scoped to a single municipality: Morong, Rizal. */
 export const MORONG_TOWN: TownConfig = TOWN_PRESETS[0];
+
+export function createCustomTown(params?: Partial<TownConfig>): TownConfig {
+  return {
+    ...MORONG_TOWN,
+    ...params,
+  };
+}
