@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Barangay, Farmer, RiskLevel, TownConfig } from '../types/index.ts';
-import { MapPin, Radio, Layers, ListFilter } from 'lucide-react';
+import { MapPin, Radio, Layers, ListFilter, Maximize2, Minimize2 } from 'lucide-react';
 
 interface BarangayRiskMapProps {
   barangays: Barangay[];
@@ -19,6 +19,7 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
 }) => {
   const [mapMode, setMapMode] = useState<'schematic' | 'satellite'>('schematic');
   const [mobileTab, setMobileTab] = useState<'map' | 'list'>('map');
+  const [isLargeView, setIsLargeView] = useState(false);
 
   const totalFarmers = farmers.length;
   const townName = currentTown?.name || 'Morong';
@@ -71,23 +72,44 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
           </p>
         </div>
 
-        {/* Desktop Schematic / OSM Toggle */}
-        <div className="flex items-center space-x-1 text-[11px] bg-stone-100 p-0.5 rounded-lg border border-stone-200">
+        <div className="flex items-center space-x-1.5">
+          {/* Desktop Schematic / OSM Toggle */}
+          <div className="flex items-center space-x-1 text-[11px] bg-stone-100 p-0.5 rounded-lg border border-stone-200">
+            <button
+              onClick={() => setMapMode('schematic')}
+              className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
+                mapMode === 'schematic' ? 'bg-white shadow-2xs text-stone-800' : 'text-stone-500'
+              }`}
+            >
+              Schematic
+            </button>
+            <button
+              onClick={() => setMapMode('satellite')}
+              className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
+                mapMode === 'satellite' ? 'bg-white shadow-2xs text-stone-800' : 'text-stone-500'
+              }`}
+            >
+              OSM
+            </button>
+          </div>
+
+          {/* Map Size Toggle (Desktop) */}
           <button
-            onClick={() => setMapMode('schematic')}
-            className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
-              mapMode === 'schematic' ? 'bg-white shadow-2xs text-stone-800' : 'text-stone-500'
-            }`}
+            onClick={() => setIsLargeView(!isLargeView)}
+            title={isLargeView ? 'Ibalik sa standard na laki' : 'Palakihin pa ang mapa sa desktop'}
+            className="hidden sm:inline-flex items-center gap-1 text-[11px] bg-stone-100 hover:bg-stone-200/80 text-stone-700 px-2.5 py-1 rounded-lg border border-stone-200 font-medium transition-colors cursor-pointer"
           >
-            Schematic
-          </button>
-          <button
-            onClick={() => setMapMode('satellite')}
-            className={`px-2 py-0.5 rounded-md font-medium transition-colors cursor-pointer ${
-              mapMode === 'satellite' ? 'bg-white shadow-2xs text-stone-800' : 'text-stone-500'
-            }`}
-          >
-            OSM
+            {isLargeView ? (
+              <>
+                <Minimize2 className="w-3.5 h-3.5 text-stone-600" />
+                <span className="hidden xl:inline font-semibold">Standard</span>
+              </>
+            ) : (
+              <>
+                <Maximize2 className="w-3.5 h-3.5 text-stone-600" />
+                <span className="hidden xl:inline font-semibold">Palakihin</span>
+              </>
+            )}
           </button>
         </div>
       </div>
@@ -114,7 +136,13 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
 
       {/* Map Graphic Container */}
       <div className={`${mobileTab === 'list' ? 'hidden sm:block' : 'block'}`}>
-        <div className="relative w-full h-52 sm:h-64 rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-2.5 select-none shadow-inner">
+        <div
+          className={`relative w-full rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-2.5 select-none shadow-inner transition-all duration-300 ${
+            isLargeView
+              ? 'h-80 sm:h-96 lg:h-[620px] xl:h-[680px]'
+              : 'h-64 sm:h-80 lg:h-[480px] xl:h-[540px]'
+          }`}
+        >
           {mapMode === 'schematic' ? (
             <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
               <rect x="0" y="0" width="100" height="100" fill="#f8fafc" />
@@ -158,6 +186,17 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
                 strokeWidth="1.4"
                 strokeLinecap="round"
               />
+              <text
+                x="47"
+                y="52"
+                fill="#3b82f6"
+                fontSize="2.4"
+                fontFamily="sans-serif"
+                fontStyle="italic"
+                opacity="0.8"
+              >
+                Ilog Morong
+              </text>
 
               {/* Laguna de Bay at bottom */}
               <path
@@ -259,7 +298,11 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
       </div>
 
       {/* Barangay List */}
-      <div className={`divide-y divide-stone-100 ${mobileTab === 'map' ? 'hidden sm:block' : 'block'}`}>
+      <div
+        className={`divide-y divide-stone-100 max-h-[380px] overflow-y-auto pr-1 scrollbar-thin ${
+          mobileTab === 'map' ? 'hidden sm:block' : 'block'
+        }`}
+      >
         {barangays.map((b) => {
           const colors = getColorClasses(b.riskLevel);
           const isSelected = selectedBarangayCode === b.psgcCode;
