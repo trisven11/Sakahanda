@@ -46,15 +46,15 @@ export const FarmerPhoneWidget: React.FC<FarmerPhoneWidgetProps> = ({
         </button>
       </div>
 
-      {/* Realistic Mobile Phone Frame (Compact) */}
-      <div className="w-full max-w-[320px] mx-auto bg-stone-900 rounded-[2rem] p-2.5 shadow-xl border-4 border-stone-800 relative select-none">
+      {/* Realistic Mobile Phone Frame (Tall & Slender) */}
+      <div className="w-full max-w-[275px] sm:max-w-[285px] mx-auto bg-stone-900 rounded-[2.25rem] p-2.5 shadow-xl border-4 border-stone-800 relative select-none">
         {/* Notch / Speaker */}
         <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-stone-900 rounded-b-xl z-20 flex items-center justify-center">
           <div className="w-8 h-1 bg-stone-700 rounded-full"></div>
         </div>
 
         {/* Screen */}
-        <div className="bg-stone-100 rounded-[1.5rem] overflow-hidden flex flex-col h-[280px] sm:h-[300px] text-stone-900 relative">
+        <div className="bg-stone-100 rounded-[1.6rem] overflow-hidden flex flex-col h-[400px] sm:h-[430px] text-stone-900 relative">
           {/* Status Bar */}
           <div className="h-5 bg-stone-200/70 px-4 pt-1 flex justify-between items-center text-[9.5px] font-semibold text-stone-600 z-10">
             <span>3:44</span>
@@ -91,10 +91,10 @@ export const FarmerPhoneWidget: React.FC<FarmerPhoneWidgetProps> = ({
             </div>
 
             {messages.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-36 text-stone-400 text-xs text-center px-3">
-                <Smartphone className="w-6 h-6 text-stone-300 mb-1" />
-                <span className="font-medium text-[11px]">Walang mensahe</span>
-                <span className="text-[9.5px] text-stone-400 mt-0.5 leading-tight">
+              <div className="flex flex-col items-center justify-center h-48 text-stone-400 text-xs text-center px-3">
+                <Smartphone className="w-7 h-7 text-stone-300 mb-1.5" />
+                <span className="font-semibold text-stone-600 text-xs">Walang mensahe</span>
+                <span className="text-[10px] text-stone-400 mt-1 leading-relaxed max-w-[200px]">
                   Awtomatikong matatanggap dito ang alert SMS kapag may babala sa tubig
                 </span>
               </div>

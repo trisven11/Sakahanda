@@ -137,14 +137,14 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
       {/* Map Graphic Container */}
       <div className={`${mobileTab === 'list' ? 'hidden sm:block' : 'block'}`}>
         <div
-          className={`relative w-full rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-1.5 select-none shadow-inner transition-all duration-300 ${
+          className={`relative w-full rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-2 select-none shadow-inner transition-all duration-300 ${
             isLargeView
-              ? 'h-64 sm:h-72 lg:h-[380px] xl:h-[420px]'
-              : 'h-48 sm:h-56 lg:h-[260px] xl:h-[290px]'
+              ? 'h-80 sm:h-96 lg:h-[490px] xl:h-[530px]'
+              : 'h-64 sm:h-72 lg:h-[390px] xl:h-[430px]'
           }`}
         >
           {mapMode === 'schematic' ? (
-            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
               <rect x="0" y="0" width="100" height="100" fill="#f8fafc" />
 
               {/* Natural boundary labels for Morong River Basin */}
