@@ -38,8 +38,8 @@ export const SMSOutbox: React.FC<SMSOutboxProps> = ({ messages }) => {
             disabled={messages.length === 0}
             title={
               messages.length === 0
-                ? 'Trigger sensor changes to send SMS first'
-                : 'Download complete SMS audit log as CSV for judges & MAO'
+                ? 'Walang SMS sa outbox upang i-download'
+                : 'I-download ang buong SMS audit log bilang CSV para sa MAO'
             }
             className={`flex items-center space-x-1 text-xs font-medium px-2 py-1 rounded transition-all cursor-pointer ${
               messages.length === 0
@@ -71,9 +71,9 @@ export const SMSOutbox: React.FC<SMSOutboxProps> = ({ messages }) => {
       {/* Messages List or Empty State */}
       {messages.length === 0 ? (
         <div className="py-6 px-4 text-center text-xs text-stone-500 bg-stone-50 rounded-md border border-dashed border-stone-200">
-          <p className="font-medium text-stone-700 mb-1">No texts yet.</p>
+          <p className="font-medium text-stone-700 mb-1">Walang ipinadalang mensahe sa kasalukuyan.</p>
           <p className="text-[11px] text-stone-500 leading-relaxed">
-            Press <strong className="text-stone-800">Dry cup</strong> to dry the soil and watch a text go out.
+            Awtomatikong magpapadala ng SMS abiso sa mga rehistradong magsasaka kapag umabot sa alert threshold ang antas ng tubig sa palayan.
           </p>
         </div>
       ) : (

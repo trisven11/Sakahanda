@@ -80,7 +80,7 @@ export const LiveSmsModal: React.FC<LiveSmsModalProps> = ({ isOpen, onClose }) =
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           number: phoneNumber,
-          message: `SakaHanda Morong: TEST ADVISORY para sa T.I.P.A. Hackathon. KRITIKAL! Kulang sa tubig ang palay mo. Magpatubig na agad kung may bomba.`,
+          message: `SakaHanda Morong: OPISYAL NA PAGSUBOK SA SISTEMA NG BANTAY-TUBIG. Ang inyong numero ay matagumpay na nakakonekta sa MAO Morong SMS Advisory Network.`,
         }),
       });
       const data = await res.json();
@@ -113,7 +113,7 @@ export const LiveSmsModal: React.FC<LiveSmsModalProps> = ({ isOpen, onClose }) =
                 Real-Phone SMS Setup
               </h2>
               <p className="text-xs text-stone-500">
-                Receive real cellular SMS texts on your physical phone during the demo
+                Tumanggap ng totoong SMS advisory sa iyong pisikal na mobile phone mula sa MAO Morong
               </p>
             </div>
           </div>

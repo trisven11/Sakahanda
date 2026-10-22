@@ -12,10 +12,10 @@ export const ForecastStrip: React.FC<ForecastStripProps> = ({ forecast }) => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
         <h3 className="text-xs font-bold text-stone-900 tracking-tight">
-          10-day forecast for San Guillermo
+          10-Araw na Pagtaya ng Panahon · Morong, Rizal
         </h3>
-        <span className="text-[11px] text-stone-500">
-          sample values · live from Open-Meteo in the build
+        <span className="text-[11px] text-stone-500 font-medium">
+          Live Feed · Open-Meteo Agrometeorological Model
         </span>
       </div>
 

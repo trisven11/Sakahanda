@@ -119,12 +119,10 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
             <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
               <rect x="0" y="0" width="100" height="100" fill="#f8fafc" />
 
-              {/* Neighboring boundary labels based on Morong Political Map */}
-              <text x="14" y="10" fill="#94a3b8" fontSize="2.8" fontWeight="bold">TERESA, RIZAL</text>
-              <text x="75" y="8" fill="#94a3b8" fontSize="2.8" fontWeight="bold">TANAY, RIZAL</text>
-              <text x="76" y="58" fill="#94a3b8" fontSize="2.8" fontWeight="bold">BARAS, RIZAL</text>
-              <text x="6" y="74" fill="#94a3b8" fontSize="2.8" fontWeight="bold">BINANGONAN</text>
-              <text x="16" y="96" fill="#94a3b8" fontSize="2.8" fontWeight="bold">CARDONA, RIZAL</text>
+              {/* Natural boundary labels for Morong River Basin */}
+              <text x="14" y="10" fill="#cbd5e1" fontSize="2.4" fontStyle="italic">Hilagang Bulubundukin</text>
+              <text x="72" y="10" fill="#cbd5e1" fontSize="2.4" fontStyle="italic">Sierra Madre Foothills</text>
+              <text x="6" y="74" fill="#cbd5e1" fontSize="2.4" fontStyle="italic">Kanlurang Kapatagan</text>
 
               {/* Simplified Morong geographic boundary outline */}
               <path
@@ -145,7 +143,7 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
               {/* San Pedro / Poblacion coastal */}
               <path d="M 50,73 L 61,72 L 68,78" fill="none" stroke="#e2e8f0" strokeWidth="0.8" strokeDasharray="1,1" />
 
-              {/* Ilog Morong (Morong River) flowing from Teresa / San Guillermo / Maybancal down between San Jose and Can-Cal-Lan to Laguna de Bay */}
+              {/* Ilog Morong (Morong River) flowing from San Guillermo / Maybancal down between San Jose and Can-Cal-Lan to Laguna de Bay */}
               <path
                 d="M 58,18 C 56,32 54,46 51,60 C 49,70 54,78 57,88"
                 fill="none"

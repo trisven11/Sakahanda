@@ -27,7 +27,7 @@ export const StageRemoteController: React.FC<StageRemoteControllerProps> = ({
           </div>
           <div>
             <h1 className="text-sm font-bold">Stage Remote Control</h1>
-            <p className="text-[11px] text-stone-400">ESP32 & Soil Moisture Simulator</p>
+            <p className="text-[11px] text-stone-400">ESP32 & Soil Moisture Remote</p>
           </div>
         </div>
         <button
@@ -86,7 +86,7 @@ export const StageRemoteController: React.FC<StageRemoteControllerProps> = ({
       {/* Stage Preset Buttons (Large touch targets for mobile) */}
       <div className="space-y-2.5">
         <div className="text-xs font-bold text-stone-700 uppercase tracking-wide">
-          1-Tap Presentation Actions
+          Mabilisang Pagsusuri ng Antas
         </div>
 
         <button
@@ -94,7 +94,7 @@ export const StageRemoteController: React.FC<StageRemoteControllerProps> = ({
           className="w-full py-4 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-sm flex items-center justify-between cursor-pointer active:scale-98 transition-transform"
         >
           <div className="text-left">
-            <div>Wet cup (70%)</div>
+            <div>Sapat na Tubig (70%)</div>
             <div className="text-xs text-emerald-100 font-normal">Saturated paddy · LIGTAS</div>
           </div>
           {Math.abs(station.moisturePct - 70) < 3 && <Check className="w-5 h-5 text-white" />}
@@ -105,7 +105,7 @@ export const StageRemoteController: React.FC<StageRemoteControllerProps> = ({
           className="w-full py-4 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-base shadow-sm flex items-center justify-between cursor-pointer active:scale-98 transition-transform"
         >
           <div className="text-left">
-            <div>Dry cup (50%)</div>
+            <div>Bumababang Antas (50%)</div>
             <div className="text-xs text-amber-100 font-normal">Drying soil · BANTAYAN</div>
           </div>
           {Math.abs(station.moisturePct - 50) < 3 && <Check className="w-5 h-5 text-white" />}
@@ -116,7 +116,7 @@ export const StageRemoteController: React.FC<StageRemoteControllerProps> = ({
           className="w-full py-4 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-base shadow-sm flex items-center justify-between cursor-pointer active:scale-98 transition-transform"
         >
           <div className="text-left">
-            <div>Bone dry (35%)</div>
+            <div>Kritikal na Patuyuan (35%)</div>
             <div className="text-xs text-red-100 font-normal">Severe water stress · KRITIKAL</div>
           </div>
           {Math.abs(station.moisturePct - 35) < 3 && <Check className="w-5 h-5 text-white" />}
@@ -146,7 +146,7 @@ export const StageRemoteController: React.FC<StageRemoteControllerProps> = ({
         className="w-full py-3 bg-stone-200 hover:bg-stone-300 text-stone-800 rounded-xl font-semibold text-xs flex items-center justify-center gap-2"
       >
         <RefreshCw className="w-4 h-4" />
-        Reset Demo to LIGTAS (70%)
+        I-reset sa LIGTAS (70%)
       </button>
     </div>
   );

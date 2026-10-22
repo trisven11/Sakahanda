@@ -384,9 +384,9 @@ export const AlertHistoryLog: React.FC<AlertHistoryLogProps> = ({
           {history.length === 0 ? (
             <div className="py-12 text-center text-stone-400 text-xs bg-stone-50 rounded-xl border border-dashed border-stone-200">
               <History className="w-8 h-8 text-stone-300 mx-auto mb-2" />
-              <p className="font-semibold text-stone-700">No alert events logged yet.</p>
+              <p className="font-semibold text-stone-700">Walang naitalang alert event sa kasalukuyan.</p>
               <p className="text-stone-500 mt-1 max-w-sm mx-auto">
-                Move sensor between cups or trigger <em>Dry cup</em> or <em>Bone dry</em> to simulate critical threshold drops during presentation.
+                Awtomatikong magtatala rito kapag nakapagtala ang IoT sensor o agrometeorological engine ng pagbabago sa alert level ng lupa.
               </p>
             </div>
           ) : displayedAlerts.length === 0 ? (

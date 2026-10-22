@@ -30,7 +30,7 @@ export const FullFarmerPhoneView: React.FC<FullFarmerPhoneViewProps> = ({
 
   return (
     <div className="max-w-md mx-auto py-4 px-2 sm:px-4">
-      {/* Top Helper Bar for Hackathon / Presentation */}
+      {/* Top Helper Bar */}
       <div className="flex items-center justify-between mb-4 bg-white p-3 rounded-xl border border-stone-200 shadow-xs">
         <button
           onClick={onBackToOverview}
@@ -133,11 +133,11 @@ export const FullFarmerPhoneView: React.FC<FullFarmerPhoneViewProps> = ({
                     >
                       <p className="leading-relaxed font-sans">{msg.body}</p>
 
-                      {/* Judge English Translation */}
+                      {/* English Translation */}
                       {showEnglish && (
                         <div className="mt-2.5 pt-2 border-t border-stone-200/80 text-xs text-stone-700 bg-amber-50/70 p-2 rounded">
                           <span className="font-bold text-amber-900">
-                            English translation for judges:
+                            English translation:
                           </span>
                           <p className="mt-0.5">{msg.englishTranslation}</p>
                         </div>
@@ -187,7 +187,7 @@ export const FullFarmerPhoneView: React.FC<FullFarmerPhoneViewProps> = ({
               className="text-xs font-semibold text-stone-800 hover:text-stone-950 bg-white px-4 py-1.5 rounded-full border border-stone-300 shadow-2xs flex items-center gap-1.5 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-              {showEnglish ? 'Hide English for judges' : 'Show English for judges'}
+              {showEnglish ? 'Itago ang English translation' : 'Ipakita ang English translation'}
             </button>
           </div>
 

@@ -86,9 +86,9 @@ export const SensorReadingsChart: React.FC<SensorReadingsChartProps> = ({
 
       {/* Chart Footer with scale */}
       <div className="flex items-center justify-between text-[10px] text-stone-400 border-t border-stone-100 pt-1.5 mt-1">
-        <span>0% (Bone dry)</span>
-        <span>43% (Stress threshold)</span>
-        <span>70% (Wet cup / Field Capacity)</span>
+        <span>0% (Wilting Point / Tuyo)</span>
+        <span>43% (Stress Threshold)</span>
+        <span>70% (Field Capacity / Sapat)</span>
         <span>100%</span>
       </div>
     </div>

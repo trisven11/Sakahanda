@@ -117,7 +117,7 @@ export const FarmerPhoneWidget: React.FC<FarmerPhoneWidgetProps> = ({
                     >
                       <p className="leading-relaxed font-sans">{msg.body}</p>
 
-                      {/* English translation for judges */}
+                      {/* English translation */}
                       {showEnglish && (
                         <div className="mt-2 pt-1.5 border-t border-stone-100 text-[11px] text-stone-600 bg-stone-50 p-1.5 rounded">
                           <span className="font-semibold text-emerald-800">English: </span>
@@ -135,14 +135,14 @@ export const FarmerPhoneWidget: React.FC<FarmerPhoneWidgetProps> = ({
             )}
           </div>
 
-          {/* Toggle English for judges button */}
+          {/* Toggle English translation button */}
           <div className="px-3 py-1.5 bg-stone-100 border-t border-stone-200/60 flex justify-center">
             <button
               onClick={() => setShowEnglish(!showEnglish)}
               className="text-[11px] font-medium text-stone-700 hover:text-stone-900 bg-white px-3 py-1 rounded-full border border-stone-300 shadow-2xs flex items-center gap-1 cursor-pointer"
             >
               <Sparkles className="w-3 h-3 text-amber-600" />
-              {showEnglish ? 'Hide English translation' : 'Show English for judges'}
+              {showEnglish ? 'Itago ang English translation' : 'Ipakita ang English translation'}
             </button>
           </div>
 

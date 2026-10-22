@@ -70,10 +70,10 @@ export const MultiplayerModal: React.FC<MultiplayerModalProps> = ({
           </span>
         </div>
 
-        {/* Live Presentation Demo Links */}
+        {/* Live Presentation Links */}
         <div className="space-y-3">
           <p className="text-xs text-stone-600">
-            For the live hackathon pitch, open these URLs on secondary phones or presentation tabs:
+            Buksan ang mga URL na ito sa hiwalay na mobile phone o pangalawang screen:
           </p>
 
           {/* Option 1: Farmer Phone on mobile */}
@@ -81,7 +81,7 @@ export const MultiplayerModal: React.FC<MultiplayerModalProps> = ({
             <div className="flex items-center justify-between mb-1.5">
               <span className="font-bold text-xs text-stone-900 flex items-center gap-1.5">
                 <Smartphone className="w-4 h-4 text-emerald-700" />
-                Farmer's Phone View (Presenter or Judge Phone)
+                Farmer's Phone View (Mobile Simulation)
               </span>
               <a
                 href={phoneUrl}
@@ -93,7 +93,7 @@ export const MultiplayerModal: React.FC<MultiplayerModalProps> = ({
               </a>
             </div>
             <p className="text-[11px] text-stone-500 mb-2">
-              Shows only the farmer's mobile SMS screen. When you dry the soil on the laptop, this phone immediately dings and receives the SMS!
+              Ipinapakita ang mobile SMS interface ng magsasaka sa Morong. Kapag bumaba ang tubig, agad na tutunog at tatanggap ng abiso ang screen na ito.
             </p>
             <div className="flex items-center gap-2">
               <input
@@ -129,7 +129,7 @@ export const MultiplayerModal: React.FC<MultiplayerModalProps> = ({
               </a>
             </div>
             <p className="text-[11px] text-stone-500 mb-2">
-              A touch remote controller for a presenter walking the stage: tap Wet cup, Dry cup, or Bone dry to control the main dashboard remotely!
+              Mobile touch controller upang subukan ang mga pagbabago sa antas ng tubig sa palayan nang direkta mula sa telepono.
             </p>
             <div className="flex items-center gap-2">
               <input
