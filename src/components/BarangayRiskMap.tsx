@@ -139,8 +139,8 @@ export const BarangayRiskMap: React.FC<BarangayRiskMapProps> = ({
         <div
           className={`relative w-full rounded-xl border border-stone-200 overflow-hidden bg-stone-50 mb-2.5 select-none shadow-inner transition-all duration-300 ${
             isLargeView
-              ? 'h-80 sm:h-96 lg:h-[620px] xl:h-[680px]'
-              : 'h-64 sm:h-80 lg:h-[480px] xl:h-[540px]'
+              ? 'h-72 sm:h-80 lg:h-[460px] xl:h-[500px]'
+              : 'h-52 sm:h-64 lg:h-[330px] xl:h-[360px]'
           }`}
         >
           {mapMode === 'schematic' ? (

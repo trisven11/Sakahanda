@@ -120,7 +120,7 @@ export default function App() {
       />
 
       {/* Main Body with bottom padding for mobile navigation */}
-      <main className="flex-1 max-w-7xl 2xl:max-w-[1440px] w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-5 pb-24 md:pb-8 space-y-3 sm:space-y-5 overflow-x-hidden">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-5 pb-24 md:pb-8 space-y-3 sm:space-y-5 overflow-x-hidden">
         {/* TAB 1: OVERVIEW (Command Center) */}
         {activeTab === 'overview' && (
           <div className="space-y-4">
@@ -136,8 +136,8 @@ export default function App() {
 
             {/* Responsive 3-Column Core Grid (Mobile-first prioritized order) */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-              {/* Left Column on Desktop -> SECOND on Mobile (Barangay Risk Map - Expanded for Desktop) */}
-              <div className="lg:col-span-5 xl:col-span-5 order-2 lg:order-1">
+              {/* Left Column on Desktop -> SECOND on Mobile (Barangay Risk Map - Balanced Width) */}
+              <div className="lg:col-span-4 xl:col-span-4 order-2 lg:order-1">
                 <BarangayRiskMap
                   barangays={state.barangays}
                   farmers={state.farmers}
@@ -148,7 +148,7 @@ export default function App() {
               </div>
 
               {/* Center Column on Desktop -> FIRST on Mobile! (Reference Station & Controls) */}
-              <div className="lg:col-span-4 xl:col-span-4 space-y-4 order-1 lg:order-2">
+              <div className="lg:col-span-5 xl:col-span-5 space-y-4 order-1 lg:order-2">
                 {/* Reference Station Card (Hero Gauge) */}
                 <ReferenceStationCard
                   station={state.station}
