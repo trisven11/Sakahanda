@@ -100,10 +100,4 @@ npm run build
 
 ---
 
-## 📄 Presentation Resources
-* **Interactive Pitch Deck (Web):** [sakahanda_pitch_deck.html](./sakahanda_pitch_deck.html) *(Includes presenter cues and print-to-PDF export)*
-* **PowerPoint Deck (.pptx):** [SakaHanda_Pitch_Deck.pptx](./SakaHanda_Pitch_Deck.pptx) *(Native 16:9 widescreen presentation with embedded presenter notes)*
-
----
-
 *Developed for the Morong Municipal Agriculture Office | T.I.P.A. Hackathon 2026*
