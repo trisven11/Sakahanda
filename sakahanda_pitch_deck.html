@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SakaHanda: Plot-Level Water Stress Early Warning System</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    :root {
+      --primary-dark: #1b4332;
+      --primary-emerald: #2d6a4f;
+      --accent-amber: #e9c46a;
+      --accent-crimson: #e76f51;
+      --bg-warm: #f8f9fa;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0d1f18;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Presentation Slide Canvas 16:9 Aspect Ratio */
+    .slide-aspect {
+      aspect-ratio: 16 / 9;
+      max-height: 85vh;
+      width: 100%;
+      max-width: 1440px;
+    }
+
+    /* Slide Transition Animations */
+    .slide-page {
+      display: none;
+      opacity: 0;
+      transform: scale(0.985) translateY(6px);
+      transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide-page.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Subtle Glass & Border Highlights */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(45, 106, 79, 0.15);
+      box-shadow: 0 10px 30px -8px rgba(27, 67, 50, 0.08);
+    }
+
+    .glass-card-dark {
+      background: rgba(27, 67, 50, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(233, 196, 106, 0.25);
+      box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Glowing Badge Pulsing */
+    @keyframes pulse-emerald {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 106, 79, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(45, 106, 79, 0); }
+    }
+    .pulse-badge {
+      animation: pulse-emerald 2.5s infinite;
+    }
+
+    @keyframes pulse-crimson {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(231, 111, 81, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(231, 111, 81, 0); }
+    }
+    .pulse-badge-crimson {
+      animation: pulse-crimson 2s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #122b21;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2d6a4f;
+      border-radius: 3px;
+    }
+
+    /* Realistic Keypad Phone Screen */
+    .keypad-lcd {
+      background: #9ab491;
+      font-family: 'JetBrains Mono', monospace;
+      color: #1a2e1d;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-[#0e1f18] text-slate-900 antialiased selection:bg-[#2d6a4f] selection:text-white">
+
+  <!-- TOP BAR: Controls & Presentation Mode Indicator -->
+  <header class="w-full bg-[#142e23] border-b border-[#2d6a4f]/30 px-4 py-2.5 flex items-center justify-between text-white z-50">
+    <div class="flex items-center space-x-3">
+      <div class="w-8 h-8 rounded-lg bg-[#2d6a4f] flex items-center justify-center font-black text-amber-300 text-sm tracking-wider shadow-sm">
+        SH
+      </div>
+      <div>
+        <h1 class="text-sm font-bold tracking-tight text-white flex items-center gap-2">
+          SakaHanda: Deck & Video Presentation
+          <span class="text-[11px] px-2 py-0.5 rounded-full bg-[#2d6a4f]/60 text-emerald-200 border border-emerald-500/30 font-medium">Morong, Rizal</span>
+        </h1>
+        <p class="text-[11px] text-emerald-300/80 font-normal">Plot-Level Water Stress Early Warning System</p>
+      </div>
+    </div>
+
+    <!-- Center Player & Voice-Over Controls -->
+    <div class="flex items-center space-x-2 bg-[#0d1e17] px-3 py-1.5 rounded-xl border border-emerald-900/60 shadow-inner">
+      <!-- Play/Pause Presentation Video -->
+      <button id="btn-play-all" class="flex items-center space-x-1.5 px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition shadow-sm" title="Autoplay full presentation with voiceover">
+        <svg id="icon-play" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span id="label-play">Play Video Deck</span>
+      </button>
+
+      <!-- Voice Language Toggle -->
+      <div class="flex items-center bg-[#17382b] rounded-lg p-0.5 border border-emerald-700/40 text-xs">
+        <button id="lang-tl" class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-400 text-stone-900 transition" title="Tagalog Voiceover">TL</button>
+        <button id="lang-en" class="px-2 py-0.5 rounded text-[11px] font-semibold text-emerald-200 hover:text-white transition" title="English Voiceover">EN</button>
+      </div>
+
+      <!-- Voice Audio Toggle -->
+      <button id="btn-mute" class="p-1.5 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-800/40 transition" title="Mute/Unmute Narration">
+        <svg id="icon-sound" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+
+      <!-- Slide Counter -->
+      <div class="text-xs font-mono font-bold text-amber-300 px-2 py-0.5 bg-black/30 rounded border border-emerald-900">
+        <span id="current-slide-num">1</span> / <span id="total-slides-num">7</span>
+      </div>
+    </div>
+
+    <!-- Right Utility Buttons -->
+    <div class="flex items-center space-x-2">
+      <!-- Fullscreen Toggle -->
+      <button id="btn-fullscreen" class="p-1.5 rounded-lg bg-[#1a382c] hover:bg-[#254d3d] text-emerald-200 hover:text-white text-xs flex items-center gap-1 border border-emerald-700/40 transition" title="Toggle Fullscreen (F)">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        <span class="hidden sm:inline">Fullscreen</span>
+      </button>
+
+      <!-- Speaker Script Drawer Toggle -->
+      <button id="btn-toggle-notes" class="p-1.5 rounded-lg bg-[#1a382c] hover:bg-[#254d3d] text-emerald-200 hover:text-white text-xs flex items-center gap-1 border border-emerald-700/40 transition" title="Show Voiceover Script & Presenter Notes">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        <span class="hidden sm:inline">Script & Notes</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN PRESENTATION AREA -->
+  <main class="flex-1 flex flex-col items-center justify-center p-3 sm:p-6 w-full max-w-[1500px] mx-auto relative">
+    
+    <!-- SLIDE VIEWPORT CONTAINER (16:9 PROPORTIONED) -->
+    <div id="deck-canvas" class="slide-aspect bg-[#f8f9fa] rounded-2xl shadow-2xl overflow-hidden relative flex flex-col border border-emerald-800/40">
+
+      <!-- ========================================== -->
+      <!-- SLIDE 1: Title & The Disconnect -->
+      <!-- ========================================== -->
+      <section id="slide-1" class="slide-page active w-full h-full flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-[#f8f9fa] via-[#edf3ef] to-[#e4eee7] relative overflow-hidden">
+        <!-- Background subtle topographical lines watermark -->
+        <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-[#2d6a4f]/5 pointer-events-none"></div>
+
+        <!-- Header -->
+        <div class="flex items-start justify-between z-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b4332] text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Slide 1 • The Strategic Disconnect
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b4332] tracking-tight">
+              SakaHanda: Handa ang Lupa, Ligtas ang Ani
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-[#2d6a4f] mt-1 max-w-3xl">
+              Plot-Level Water Stress Early Warning System via ESP32 & Keypad SMS | Morong, Rizal
+            </p>
+          </div>
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="text-xs font-mono font-bold text-stone-500 uppercase">Municipality of Morong</span>
+            <span class="text-xs font-semibold text-[#1b4332]">Office of the Municipal Agriculturist</span>
+          </div>
+        </div>
+
+        <!-- Visual Elements: Split Screen -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto z-10">
+          <!-- Left: PAGASA Regional Drought Map -->
+          <div class="glass-card rounded-2xl p-5 border-2 border-stone-200 flex flex-col justify-between shadow-md relative group hover:border-[#2d6a4f] transition">
+            <div class="flex items-center justify-between pb-3 border-b border-stone-200">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                <span class="text-xs font-black uppercase text-stone-700 tracking-wider">Regional Forecast (Macro)</span>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-red-100 text-red-800 font-bold">PAGASA Advisory</span>
+            </div>
+            
+            <!-- Graphic Map Simulation -->
+            <div class="my-4 py-4 px-3 bg-gradient-to-b from-stone-100 to-amber-50/50 rounded-xl border border-stone-200 flex flex-col items-center">
+              <svg class="w-full h-36" viewBox="0 0 320 150" fill="none">
+                <!-- Regional map boundary silhouette -->
+                <path d="M40 30 C80 15, 140 20, 190 35 C240 50, 290 30, 300 80 C305 110, 270 140, 210 135 C150 130, 80 145, 50 120 C20 95, 20 50, 40 30 Z" fill="#fde68a" stroke="#d97706" stroke-width="2" stroke-dasharray="4 2"/>
+                <!-- Broad regional label -->
+                <rect x="75" y="45" width="170" height="34" rx="6" fill="#b91c1c" fill-opacity="0.9"/>
+                <text x="160" y="60" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">REGION IV-A: CALABARZON</text>
+                <text x="160" y="73" text-anchor="middle" fill="#fecaca" font-size="9">El Niño Dry Spell Stage 2</text>
+                <!-- Sun drought icon -->
+                <circle cx="60" cy="50" r="14" fill="#f59e0b" fill-opacity="0.3"/>
+                <circle cx="60" cy="50" r="9" fill="#d97706"/>
+                <!-- Vague notice -->
+                <rect x="50" y="98" width="220" height="24" rx="4" fill="#ffffff" stroke="#e5e7eb"/>
+                <text x="160" y="114" text-anchor="middle" fill="#4b5563" font-size="9">"Conserve irrigation across whole province"</text>
+              </svg>
+            </div>
+
+            <div class="text-xs text-stone-600 bg-stone-100/80 p-2.5 rounded-lg border border-stone-200">
+              <span class="font-bold text-red-700">Problem:</span> Tells the nation El Niño is here, but <span class="underline font-semibold">zero plot-level advice</span> on when to irrigate or how many days are left.
+            </div>
+          </div>
+
+          <!-- Right: Cracked Rice Field in Morong, Rizal (Sitio Pulong Kumanoy) -->
+          <div class="glass-card rounded-2xl p-5 border-2 border-amber-300 flex flex-col justify-between shadow-md relative bg-gradient-to-br from-amber-50/60 to-white">
+            <div class="flex items-center justify-between pb-3 border-b border-amber-200">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-amber-500 animate-pulse"></span>
+                <span class="text-xs font-black uppercase text-amber-900 tracking-wider">Field Reality (Micro Plot)</span>
+              </div>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-200 text-amber-900 font-bold">Sitio Pulong Kumanoy, Morong</span>
+            </div>
+
+            <!-- Visual: Farmer + Cracked Soil + Huge Question Mark -->
+            <div class="my-4 py-3 px-4 bg-amber-100/50 rounded-xl border border-amber-200 flex items-center justify-between">
+              <!-- Farmer Silhouette with Keypad Phone -->
+              <svg class="w-36 h-36 shrink-0" viewBox="0 0 140 140" fill="none">
+                <!-- Cracked Ground Pattern -->
+                <path d="M10 120 L40 125 L65 118 L95 128 L130 119" stroke="#92400e" stroke-width="2.5"/>
+                <path d="M40 125 L35 138 M65 118 L70 135 M95 128 L90 138" stroke="#b45309" stroke-width="2"/>
+                
+                <!-- Farmer Figure with Salakot / Straw Hat -->
+                <!-- Hat -->
+                <polygon points="70,22 35,46 105,46" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
+                <!-- Head -->
+                <circle cx="70" cy="54" r="11" fill="#fcd34d" stroke="#b45309" stroke-width="1.2"/>
+                <!-- Body -->
+                <path d="M50 72 C50 64, 90 64, 90 72 L88 108 L52 108 Z" fill="#2d6a4f"/>
+                <!-- Arm holding phone -->
+                <path d="M85 75 L102 85" stroke="#fcd34d" stroke-width="4" stroke-linecap="round"/>
+                <!-- Basic Keypad Phone in Hand -->
+                <rect x="98" y="78" width="14" height="24" rx="2" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+                <rect x="100" y="80" width="10" height="9" fill="#9ab491"/>
+                <!-- Legs -->
+                <rect x="56" y="108" width="10" height="18" fill="#1b4332"/>
+                <rect x="74" y="108" width="10" height="18" fill="#1b4332"/>
+              </svg>
+
+              <!-- Big Question Mark & Dilemma Cloud -->
+              <div class="flex-1 flex flex-col items-center pl-2">
+                <div class="w-14 h-14 rounded-full bg-amber-400/30 border-2 border-amber-500 flex items-center justify-center font-black text-amber-800 text-3xl mb-1 shadow-inner">
+                  ?
+                </div>
+                <div class="text-center font-bold text-amber-950 text-xs sm:text-sm leading-snug">
+                  "Magpapatubig na ba ako o may tubig pa sa ilalim ng lupa?"
+                </div>
+                <div class="text-[11px] text-amber-800 mt-1 font-semibold">
+                  ₱450/araw sa krudo kapag nag-panic pump
+                </div>
+              </div>
+            </div>
+
+            <div class="text-xs text-amber-900 bg-amber-100/90 p-2.5 rounded-lg border border-amber-300 font-medium">
+              <span class="font-bold">The Void:</span> Farmers have basic keypad phones, no broadband in fields, and zero plot-specific countdown.
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Key Stat Callout Banner -->
+        <div class="w-full bg-[#1b4332] text-white p-3.5 sm:p-4 rounded-xl flex items-center justify-between border-l-4 border-amber-400 shadow-md z-10">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">Key Takeaway</span>
+            <span class="text-xs sm:text-sm font-semibold tracking-wide text-emerald-100">
+              Regional News vs Local Field Reality — SakaHanda delivers exact plot countdowns right to keypad phones.
+            </span>
+          </div>
+          <div class="hidden md:flex items-center gap-2 text-xs font-mono text-amber-300 font-bold">
+            <span>Morong River Basin Focus</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SLIDE 2: The Problem -->
+      <!-- ========================================== -->
+      <section id="slide-2" class="slide-page w-full h-full flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-[#f8f9fa] via-[#fffbf5] to-[#fbf2e9]">
+        <!-- Header -->
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e76f51] text-white text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+              Slide 2 • The Triad of Vulnerability
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b4332] tracking-tight">
+              Agricultural Losses & The Technology Disconnect
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-stone-600 mt-1">
+              Why traditional advisories fail the smallholder rice farmers of Morong, Rizal
+            </p>
+          </div>
+          <span class="text-xs font-mono font-bold px-3 py-1 bg-red-100 text-red-800 rounded-lg border border-red-200">
+            DA / PhilRice Impact Data
+          </span>
+        </div>
+
+        <!-- 3 Problem Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
+          <!-- Card 1: ₱57 Billion Losses -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#e76f51] flex flex-col justify-between shadow-lg relative bg-white hover:-translate-y-1 transition duration-200">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-red-100 text-[#e76f51] flex items-center justify-center font-black text-lg">
+                ₱
+              </div>
+              <h3 class="text-xs uppercase font-extrabold tracking-wider text-red-700">Macro Impact</h3>
+              <div class="text-3xl sm:text-4xl font-black text-[#1b4332] tracking-tight">
+                ₱57 Billion
+              </div>
+              <p class="text-xs font-bold text-red-600">Agricultural Losses in PH during El Niño</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-700 space-y-1.5 leading-relaxed">
+              <div class="flex items-center gap-1.5 font-bold text-stone-900">
+                <span class="text-red-500 font-black">⚠</span> 700,000 MT Rice Reduction Threat
+              </div>
+              <p>National output plunges when municipal irrigation canals run dry without plot-level coordination.</p>
+            </div>
+          </div>
+
+          <!-- Card 2: ₱300-₱500 Wasted Panic Pumping -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#e9c46a] flex flex-col justify-between shadow-lg relative bg-white hover:-translate-y-1 transition duration-200">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black text-lg">
+                ⛽
+              </div>
+              <h3 class="text-xs uppercase font-extrabold tracking-wider text-amber-800">Farm Financial Bleed</h3>
+              <div class="text-3xl sm:text-4xl font-black text-[#1b4332] tracking-tight">
+                ₱300 – ₱500
+              </div>
+              <p class="text-xs font-bold text-amber-700">Wasted per panic-pumping session</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-700 space-y-1.5 leading-relaxed">
+              <div class="flex items-center gap-1.5 font-bold text-stone-900">
+                <span class="text-amber-500 font-black">💧</span> Rootwater Still Adequate
+              </div>
+              <p>Without subsurface moisture data, farmers burn expensive diesel out of fear, draining seasonal margins.</p>
+            </div>
+          </div>
+
+          <!-- Card 3: 60-Year-Old Farmer & Keypad Phone -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#2d6a4f] flex flex-col justify-between shadow-lg relative bg-white hover:-translate-y-1 transition duration-200">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#2d6a4f] flex items-center justify-center font-black text-lg">
+                📱
+              </div>
+              <h3 class="text-xs uppercase font-extrabold tracking-wider text-emerald-800">Human Demographic</h3>
+              <div class="text-3xl sm:text-4xl font-black text-[#1b4332] tracking-tight">
+                60 Years Old
+              </div>
+              <p class="text-xs font-bold text-emerald-700">Average Filipino Farmer Age</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-200 text-xs text-stone-700 space-y-1.5 leading-relaxed">
+              <div class="flex items-center gap-1.5 font-bold text-stone-900">
+                <span class="text-emerald-600 font-black">✕</span> No Apps • No Mobile Data in Fields
+              </div>
+              <p>Keypad phones dominate rural farming barangays. High-tech mobile apps simply fail to reach them.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Comparison Banner -->
+        <div class="w-full bg-[#1b4332] text-white p-3.5 rounded-xl flex items-center justify-between text-xs sm:text-sm font-medium">
+          <div class="flex items-center gap-2">
+            <span class="text-amber-400 font-bold">The Core Paradox:</span>
+            <span>The technology exists to predict drought, but none of it reaches the 60-year-old farmer's keypad phone.</span>
+          </div>
+          <span class="hidden sm:inline-block font-mono text-emerald-300">Morong Agriculture Baseline</span>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SLIDE 3: The Solution -->
+      <!-- ========================================== -->
+      <section id="slide-3" class="slide-page w-full h-full flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-[#f8f9fa] via-[#eaf4ee] to-[#d8ece0]">
+        <!-- Header -->
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2d6a4f] text-white text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+              Slide 3 • The Architecture of Equity
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b4332] tracking-tight">
+              SakaHanda — Connecting LGU Municipal Agriculture to Keypad Phones
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-[#2d6a4f] mt-1">
+              High-science meteorological modeling converted to zero-barrier Tagalog text alerts
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-400 text-stone-900 font-black text-xs shadow-md border border-amber-500 pulse-badge">
+            100% Free Text Alerts | Zero Smartphone Required
+          </div>
+        </div>
+
+        <!-- Visual Flow Diagram -->
+        <div class="my-auto py-6">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 relative">
+            <!-- Connecting Arrow Line Background (hidden on tiny screens) -->
+            <div class="hidden sm:block absolute top-1/2 left-8 right-8 h-1 bg-[#2d6a4f]/20 -translate-y-1/2 z-0"></div>
+
+            <!-- Step 1: Municipal Agriculture Office -->
+            <div class="glass-card rounded-2xl p-4 border border-[#2d6a4f]/30 flex flex-col items-center text-center relative z-10 shadow-md">
+              <div class="w-14 h-14 rounded-2xl bg-[#1b4332] text-white flex items-center justify-center mb-3 shadow-md">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+              </div>
+              <span class="text-[11px] font-mono font-bold text-emerald-800 uppercase">Station 1</span>
+              <h3 class="font-bold text-sm text-[#1b4332] mt-1">MAO Morong LGU</h3>
+              <p class="text-xs text-stone-600 mt-1">Municipal Agriculture coordinates reference stations & farmer registry</p>
+            </div>
+
+            <!-- Step 2: FAO-56 Scientific Engine -->
+            <div class="glass-card rounded-2xl p-4 border border-[#2d6a4f]/30 flex flex-col items-center text-center relative z-10 shadow-md">
+              <div class="w-14 h-14 rounded-2xl bg-[#2d6a4f] text-amber-300 flex items-center justify-center mb-3 shadow-md">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              </div>
+              <span class="text-[11px] font-mono font-bold text-emerald-800 uppercase">Station 2</span>
+              <h3 class="font-bold text-sm text-[#1b4332] mt-1">FAO-56 Water Balance</h3>
+              <p class="text-xs text-stone-600 mt-1">Computes daily $ET_0$, depletion, and IRRI -15cm AWD water stress threshold</p>
+            </div>
+
+            <!-- Step 3: SMS Dispatch Gateway -->
+            <div class="glass-card rounded-2xl p-4 border border-[#2d6a4f]/30 flex flex-col items-center text-center relative z-10 shadow-md">
+              <div class="w-14 h-14 rounded-2xl bg-amber-500 text-stone-950 flex items-center justify-center mb-3 shadow-md">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+              </div>
+              <span class="text-[11px] font-mono font-bold text-amber-900 uppercase">Station 3</span>
+              <h3 class="font-bold text-sm text-[#1b4332] mt-1">Free Tagalog SMS</h3>
+              <p class="text-xs text-stone-600 mt-1">Automated dispatch via Semaphore gateway directly to registered keypad numbers</p>
+            </div>
+
+            <!-- Step 4: Farmer's Basic Keypad Phone -->
+            <div class="glass-card rounded-2xl p-4 border-2 border-emerald-600 flex flex-col items-center text-center relative z-10 shadow-lg bg-emerald-50">
+              <div class="w-14 h-14 rounded-2xl bg-[#1b4332] text-amber-400 flex items-center justify-center mb-3 shadow-md">
+                <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+              </div>
+              <span class="text-[11px] font-mono font-bold text-emerald-800 uppercase">Station 4</span>
+              <h3 class="font-bold text-sm text-[#1b4332] mt-1">Farmer Keypad Phone</h3>
+              <p class="text-xs text-stone-700 font-semibold mt-1">"May 4 na araw ka pa bago mag-water stress ang palay."</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Value Statement -->
+        <div class="glass-card-dark p-4 rounded-xl text-white flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🌱</span>
+            <div>
+              <div class="font-bold text-sm text-amber-300">Democratizing Precision Agriculture</div>
+              <div class="text-xs text-emerald-200">Advanced IoT and mathematical models shouldn't require a $500 smartphone.</div>
+            </div>
+          </div>
+          <div class="px-3 py-1 rounded bg-[#2d6a4f] text-xs font-mono font-bold text-white border border-emerald-500/40">
+            Zero Internet Needed in Field
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SLIDE 4: How It Works & Architecture -->
+      <!-- ========================================== -->
+      <section id="slide-4" class="slide-page w-full h-full flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-[#f8f9fa] via-[#f0f5f2] to-[#e4eee7]">
+        <!-- Header -->
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b4332] text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+              Slide 4 • End-to-End System Architecture
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b4332] tracking-tight">
+              Barangay Reference Stations & Meteorological Weather Engine
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-stone-600 mt-1">
+              How SakaHanda computes accurate plot-level water countdowns in 3 synchronized steps
+            </p>
+          </div>
+          <span class="text-xs font-mono font-bold px-3 py-1 bg-emerald-100 text-[#1b4332] rounded-lg border border-emerald-300">
+            FAO-56 & Safe AWD Verified
+          </span>
+        </div>
+
+        <!-- 3-Step Visual Architecture Flow -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
+          <!-- Step 1: ESP32 Field Tube -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#2d6a4f] flex flex-col justify-between shadow-md">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-full bg-[#1b4332] text-white flex items-center justify-center font-black text-xs">1</span>
+                <span class="text-[11px] font-mono text-emerald-800 font-bold">Hardware IoT</span>
+              </div>
+              <h3 class="font-extrabold text-base text-[#1b4332]">IoT Reference Station</h3>
+              <p class="text-xs font-semibold text-stone-500 mt-0.5">Barihan-Lagundi Solar Pump Station</p>
+              
+              <!-- Hardware schematic SVG snippet -->
+              <div class="my-3 p-3 bg-stone-100 rounded-xl border border-stone-200 flex items-center justify-center">
+                <svg class="w-full h-24" viewBox="0 0 200 90" fill="none">
+                  <!-- Perforated Tube in Soil -->
+                  <rect x="30" y="10" width="28" height="70" rx="3" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                  <circle cx="38" cy="30" r="1.5" fill="#475569"/>
+                  <circle cx="50" cy="30" r="1.5" fill="#475569"/>
+                  <circle cx="38" cy="50" r="1.5" fill="#475569"/>
+                  <circle cx="50" cy="50" r="1.5" fill="#475569"/>
+                  <circle cx="44" cy="65" r="1.5" fill="#475569"/>
+                  <!-- Soil Line -->
+                  <line x1="10" y1="35" x2="80" y2="35" stroke="#92400e" stroke-width="2"/>
+                  <!-- ESP32 Module Box -->
+                  <rect x="100" y="20" width="80" height="48" rx="6" fill="#1b4332" stroke="#2d6a4f" stroke-width="2"/>
+                  <text x="140" y="40" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">ESP32 MCU</text>
+                  <text x="140" y="54" text-anchor="middle" fill="#a7f3d0" font-size="8">Solar + HiveMQ</text>
+                  <!-- Connection Wire -->
+                  <path d="M58 25 Q80 25 100 35" stroke="#eab308" stroke-width="2" fill="none"/>
+                </svg>
+              </div>
+
+              <ul class="text-xs text-stone-700 space-y-1">
+                <li>• 15-sample median filter on GPIO 34 (ADC1)</li>
+                <li>• ₱1,500 total BOM, solar-powered with LiFePO4</li>
+                <li>• Calibrated to IRRI -15 cm water tube depth</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2 border-t border-stone-200 text-[11px] font-mono text-emerald-800">
+              Coverage: 100+ surrounding farms
+            </div>
+          </div>
+
+          <!-- Step 2: Open-Meteo + Math Engine -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#e9c46a] flex flex-col justify-between shadow-md">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-full bg-[#2d6a4f] text-amber-300 flex items-center justify-center font-black text-xs">2</span>
+                <span class="text-[11px] font-mono text-amber-800 font-bold">Algorithms</span>
+              </div>
+              <h3 class="font-extrabold text-base text-[#1b4332]">Weather Engine & FAO-56</h3>
+              <p class="text-xs font-semibold text-stone-500 mt-0.5">Penman-Monteith Water Balance</p>
+              
+              <!-- Math Formula Card -->
+              <div class="my-3 p-3 bg-amber-50 rounded-xl border border-amber-200 font-mono text-[11px] text-amber-950 space-y-1">
+                <div class="font-bold text-[#1b4332]">D_i = D_{i-1} + ET_c - P_eff - I</div>
+                <div class="text-[10px] text-stone-600">Open-Meteo 10-day forecast: T, Solar, Wind, RH, Rain</div>
+                <div class="text-[10px] text-emerald-800 font-semibold">IRRI Safe AWD Threshold: p = 0.20</div>
+              </div>
+
+              <ul class="text-xs text-stone-700 space-y-1">
+                <li>• Real-time Evapotranspiration ($ET_0$) calculation</li>
+                <li>• Hysteresis state machine avoids sensor jitter texts</li>
+                <li>• Auto-inspected if sensor diverges from model</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2 border-t border-stone-200 text-[11px] font-mono text-amber-800">
+              100% Free Open APIs (Open-Meteo)
+            </div>
+          </div>
+
+          <!-- Step 3: Precise Actionable Countdown Output -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#e76f51] flex flex-col justify-between shadow-md bg-gradient-to-b from-white to-red-50/30">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-full bg-[#e76f51] text-white flex items-center justify-center font-black text-xs">3</span>
+                <span class="text-[11px] font-mono text-red-700 font-bold">Actionable Output</span>
+              </div>
+              <h3 class="font-extrabold text-base text-[#1b4332]">Days-to-Stress Countdown</h3>
+              <p class="text-xs font-semibold text-stone-500 mt-0.5">Direct SMS to Basic Phones</p>
+              
+              <!-- Countdown Display Box -->
+              <div class="my-3 p-3.5 bg-red-100/70 border border-red-300 rounded-xl text-center">
+                <div class="text-[11px] font-mono font-bold text-red-800 uppercase">Incoming SMS Text</div>
+                <div class="text-sm font-black text-red-950 mt-1 leading-snug">
+                  "May 4 na araw ka pa bago mag-water stress ang palay."
+                </div>
+                <div class="text-[10px] text-red-700 mt-1 font-semibold">
+                  Morong MAO Alert • Lagundi Sector
+                </div>
+              </div>
+
+              <ul class="text-xs text-stone-700 space-y-1">
+                <li>• Informs pump owners when to spend fuel</li>
+                <li>• Alerts rainfed farmers to prepare mulching</li>
+                <li>• Prioritizes LGU water truck dispatch</li>
+              </ul>
+            </div>
+            <div class="mt-3 pt-2 border-t border-stone-200 text-[11px] font-mono text-red-800 font-bold">
+              Guaranteed at-least-once delivery queue
+            </div>
+          </div>
+        </div>
+
+        <!-- Architecture Callout -->
+        <div class="bg-[#1b4332] text-white p-3.5 rounded-xl flex items-center justify-between text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="text-amber-300 font-bold">Engineering Rigor:</span>
+            <span>Eliminating guessing games by blending satellite weather forecasting with low-cost grounded IoT sensors.</span>
+          </div>
+          <span class="hidden sm:inline-block font-mono text-emerald-300">ESP32 + Open-Meteo + Semaphore</span>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SLIDE 5: Live System Demo & Alert Escalation -->
+      <!-- ========================================== -->
+      <section id="slide-5" class="slide-page w-full h-full flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-[#f8f9fa] via-[#eef6f1] to-[#e4eee7]">
+        <!-- Header -->
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1b4332] text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+              Slide 5 • Live System & Escalation Engine
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b4332] tracking-tight">
+              Real-Time Municipal Dashboard & Multi-Tier SMS Dispatch
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-stone-600 mt-1">
+              8 Morong Barangays continuously monitored and mapped into 3 actionable crisis stages
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-mono font-bold text-[#1b4332]">WebSocket Live Feed</span>
+          </div>
+        </div>
+
+        <!-- Main Demo Split: Dashboard Mockup vs Nokia Keypad Phone -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 my-auto">
+          <!-- Left: Morong MAO Dashboard Mockup (7 cols) -->
+          <div class="md:col-span-8 glass-card rounded-2xl p-4 border border-stone-300 flex flex-col justify-between shadow-md">
+            <div>
+              <div class="flex items-center justify-between pb-2.5 border-b border-stone-200">
+                <div class="flex items-center gap-2">
+                  <div class="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+                  <div class="w-2.5 h-2.5 rounded-full bg-emerald-500"></div>
+                  <span class="text-xs font-black uppercase text-stone-700 ml-1">Morong MAO Command Console</span>
+                </div>
+                <div class="text-[11px] font-mono text-stone-500">8 Barangays Monitored</div>
+              </div>
+
+              <!-- 3-Tier Legend Badges -->
+              <div class="grid grid-cols-3 gap-2 my-3">
+                <div class="p-2 rounded-lg bg-emerald-100 border border-emerald-300 text-center">
+                  <span class="text-xs font-black text-emerald-900 block">LIGTAS</span>
+                  <span class="text-[10px] text-emerald-700 font-semibold">&gt; 5 Days Water Left</span>
+                </div>
+                <div class="p-2 rounded-lg bg-amber-100 border border-amber-300 text-center">
+                  <span class="text-xs font-black text-amber-900 block">BANTAYAN</span>
+                  <span class="text-[10px] text-amber-700 font-semibold">3 – 5 Days Remaining</span>
+                </div>
+                <div class="p-2 rounded-lg bg-red-100 border border-red-300 text-center pulse-badge-crimson">
+                  <span class="text-xs font-black text-red-900 block">KRITIKAL</span>
+                  <span class="text-[10px] text-red-700 font-semibold">≤ 2 Days Water Left</span>
+                </div>
+              </div>
+
+              <!-- 8 Barangays Grid Simulation -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                <!-- Barangay 1 -->
+                <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                  <div class="font-bold text-stone-900 truncate">San Jose</div>
+                  <div class="text-[11px] text-emerald-700 font-semibold">7 Days • LIGTAS</div>
+                </div>
+                <!-- Barangay 2 -->
+                <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                  <div class="font-bold text-stone-900 truncate">San Pedro</div>
+                  <div class="text-[11px] text-emerald-700 font-semibold">6 Days • LIGTAS</div>
+                </div>
+                <!-- Barangay 3 -->
+                <div class="p-2 rounded-lg bg-amber-50 border border-amber-300">
+                  <div class="font-bold text-stone-900 truncate">San Juan</div>
+                  <div class="text-[11px] text-amber-800 font-semibold">4 Days • BANTAYAN</div>
+                </div>
+                <!-- Barangay 4 -->
+                <div class="p-2 rounded-lg bg-amber-50 border border-amber-300">
+                  <div class="font-bold text-stone-900 truncate">Maybancal CIS</div>
+                  <div class="text-[11px] text-amber-800 font-semibold">3 Days • BANTAYAN</div>
+                </div>
+                <!-- Barangay 5 -->
+                <div class="p-2 rounded-lg bg-red-100 border-2 border-red-400">
+                  <div class="font-bold text-red-900 truncate">Bombongan</div>
+                  <div class="text-[11px] text-red-700 font-extrabold">2 Days • KRITIKAL</div>
+                </div>
+                <!-- Barangay 6 -->
+                <div class="p-2 rounded-lg bg-red-100 border-2 border-red-400">
+                  <div class="font-bold text-red-900 truncate">Lagundi Solar</div>
+                  <div class="text-[11px] text-red-700 font-extrabold">1 Day • KRITIKAL</div>
+                </div>
+                <!-- Barangay 7 -->
+                <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                  <div class="font-bold text-stone-900 truncate">CCL</div>
+                  <div class="text-[11px] text-emerald-700 font-semibold">6 Days • LIGTAS</div>
+                </div>
+                <!-- Barangay 8 -->
+                <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
+                  <div class="font-bold text-stone-900 truncate">San Guillermo</div>
+                  <div class="text-[11px] text-emerald-700 font-semibold">8 Days • LIGTAS</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-stone-200 flex items-center justify-between text-[11px] text-stone-500">
+              <span>Hysteresis Lock: Prevents alert bouncing</span>
+              <span class="font-bold text-[#1b4332]">Municipal MAO Water Dispatch Ready</span>
+            </div>
+          </div>
+
+          <!-- Right: Basic Nokia Keypad Phone Mockup (4 cols) -->
+          <div class="md:col-span-4 flex flex-col items-center justify-center">
+            <div class="w-56 bg-slate-800 rounded-3xl p-3 border-4 border-slate-700 shadow-2xl relative">
+              <!-- Speaker slit -->
+              <div class="w-10 h-1 bg-slate-600 rounded-full mx-auto mb-2"></div>
+              
+              <!-- LCD Screen -->
+              <div class="keypad-lcd rounded-lg p-2.5 border-2 border-slate-900 text-xs shadow-inner min-h-[140px] flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-[9px] border-b border-[#2d4030] pb-1 font-bold">
+                    <span>1 Incoming SMS</span>
+                    <span>12:42 PM</span>
+                  </div>
+                  <!-- The text message -->
+                  <div class="text-[10px] font-bold text-red-950 mt-2 leading-snug">
+                    "SakaHanda Morong: KRITIKAL! May 2 araw na lang bago mag-water stress ang palay sa Lagundi. Ihanda ang patubig o makipag-ugnayan sa MAO."
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-[9px] pt-1 border-t border-[#2d4030]">
+                  <span class="font-bold">Options</span>
+                  <span class="font-bold">Back</span>
+                </div>
+              </div>
+
+              <!-- Keypad Buttons -->
+              <div class="mt-3 space-y-1">
+                <!-- Nav Pad -->
+                <div class="flex justify-center my-1">
+                  <div class="w-8 h-6 bg-slate-700 rounded-md border border-slate-600"></div>
+                </div>
+                <!-- Row 1 -->
+                <div class="grid grid-cols-3 gap-1 text-[8px] font-bold text-slate-300 text-center">
+                  <div class="bg-slate-700/80 p-1 rounded">1</div>
+                  <div class="bg-slate-700/80 p-1 rounded">2 abc</div>
+                  <div class="bg-slate-700/80 p-1 rounded">3 def</div>
+                </div>
+                <!-- Row 2 -->
+                <div class="grid grid-cols-3 gap-1 text-[8px] font-bold text-slate-300 text-center">
+                  <div class="bg-slate-700/80 p-1 rounded">4 ghi</div>
+                  <div class="bg-slate-700/80 p-1 rounded">5 jkl</div>
+                  <div class="bg-slate-700/80 p-1 rounded">6 mno</div>
+                </div>
+                <!-- Row 3 -->
+                <div class="grid grid-cols-3 gap-1 text-[8px] font-bold text-slate-300 text-center">
+                  <div class="bg-slate-700/80 p-1 rounded">7 pqrs</div>
+                  <div class="bg-slate-700/80 p-1 rounded">8 tuv</div>
+                  <div class="bg-slate-700/80 p-1 rounded">9 wxyz</div>
+                </div>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold text-[#1b4332] mt-2">Farmer's Keypad Phone View</span>
+          </div>
+        </div>
+
+        <!-- Footer Callout -->
+        <div class="bg-[#1b4332] text-white p-3.5 rounded-xl flex items-center justify-between text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="text-amber-400 font-bold">Guaranteed Delivery:</span>
+            <span>SMS arrives on standard 2G/3G networks even where 4G/5G and Wi-Fi cannot penetrate.</span>
+          </div>
+          <span class="hidden sm:inline-block font-mono text-emerald-300">Semaphore SMS Gateway</span>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SLIDE 6: Cost Efficiency, Funding & Proven Impact -->
+      <!-- ========================================== -->
+      <section id="slide-6" class="slide-page w-full h-full flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-[#f8f9fa] via-[#edf6f0] to-[#def0e5]">
+        <!-- Header -->
+        <div class="flex items-start justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#2d6a4f] text-white text-xs font-bold uppercase tracking-wider mb-2 shadow-sm">
+              Slide 6 • Economics & Sustainability
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-[#1b4332] tracking-tight">
+              Ultra-Low Cost, LGU Funded & Agronomic Water Savings
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-stone-600 mt-1">
+              Frugal engineering built for municipal budget approval and immediate scalability
+            </p>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white font-bold text-xs shadow-md border border-emerald-600">
+            Morong LDRRMF 5% Calamity Fund
+          </div>
+        </div>
+
+        <!-- 3-Column Metric Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-auto">
+          <!-- Metric 1: ₱1,500 Reference Station -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#2d6a4f] flex flex-col justify-between shadow-lg bg-white">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#2d6a4f] flex items-center justify-center font-black text-lg mb-2">
+                ⚡
+              </div>
+              <h3 class="text-xs uppercase font-extrabold tracking-wider text-emerald-800">Hardware Capex</h3>
+              <div class="text-3xl sm:text-4xl font-black text-[#1b4332] tracking-tight mt-1">
+                ₱1,500
+              </div>
+              <p class="text-xs font-bold text-stone-700 mt-0.5">Per Solar Reference Station</p>
+              <div class="mt-3 p-2 bg-emerald-50 rounded-lg text-xs text-stone-700 border border-emerald-200">
+                Serves <span class="font-bold text-[#1b4332]">100+ surrounding farmers</span> across a barangay irrigation sector.
+              </div>
+            </div>
+            <div class="mt-3 text-[11px] font-mono text-stone-500">
+              ESP32 + Capacitive Sensor + Solar Tube
+            </div>
+          </div>
+
+          <!-- Metric 2: ₱5.60 SMS Cost -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#e9c46a] flex flex-col justify-between shadow-lg bg-white">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-black text-lg mb-2">
+                ✉
+              </div>
+              <h3 class="text-xs uppercase font-extrabold tracking-wider text-amber-800">Operational Opex</h3>
+              <div class="text-3xl sm:text-4xl font-black text-[#1b4332] tracking-tight mt-1">
+                ₱5.60
+              </div>
+              <p class="text-xs font-bold text-stone-700 mt-0.5">SMS Cost per Farmer / 6-Month Season</p>
+              <div class="mt-3 p-2 bg-amber-50 rounded-lg text-xs text-stone-700 border border-amber-200">
+                10 targeted state-transition texts @ ₱0.56 per text via Semaphore gateway.
+              </div>
+            </div>
+            <div class="mt-3 text-[11px] font-mono text-stone-500">
+              100% Free Weather APIs (Open-Meteo)
+            </div>
+          </div>
+
+          <!-- Metric 3: 15% - 30% Water Savings -->
+          <div class="glass-card rounded-2xl p-5 border-t-4 border-[#1b4332] flex flex-col justify-between shadow-lg bg-white">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#1b4332] flex items-center justify-center font-black text-lg mb-2">
+                🌾
+              </div>
+              <h3 class="text-xs uppercase font-extrabold tracking-wider text-[#1b4332]">Agronomic Impact</h3>
+              <div class="text-3xl sm:text-4xl font-black text-[#1b4332] tracking-tight mt-1">
+                15% – 30%
+              </div>
+              <p class="text-xs font-bold text-stone-700 mt-0.5">Irrigation Water & Fuel Savings</p>
+              <div class="mt-3 p-2 bg-emerald-50 rounded-lg text-xs text-stone-700 border border-emerald-200">
+                Validated by <span class="font-bold text-[#1b4332]">IRRI & PhilRice Safe AWD</span> protocols without reducing grain yield.
+              </div>
+            </div>
+            <div class="mt-3 text-[11px] font-mono text-stone-500">
+              Decreased Methane & Diesel Emissions
+            </div>
+          </div>
+        </div>
+
+        <!-- Municipal Funding Callout Banner -->
+        <div class="w-full bg-[#1b4332] text-white p-4 rounded-xl flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-amber-400 text-stone-900 flex items-center justify-center font-black text-sm">🏛</span>
+            <div>
+              <div class="font-bold text-sm text-amber-300">LGU Institutional Adoption</div>
+              <div class="text-xs text-emerald-100">
+                Fully eligible under the Morong LGU 5% Local Disaster Risk Reduction & Management Fund (LDRRMF) for El Niño preparedness.
+              </div>
+            </div>
+          </div>
+          <div class="px-3 py-1 rounded bg-[#2d6a4f] text-xs font-mono font-bold text-amber-300 border border-emerald-500">
+            Zero Cost to Farmer
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- SLIDE 7: Conclusion -->
+      <!-- ========================================== -->
+      <section id="slide-7" class="slide-page w-full h-full flex-col justify-between p-6 sm:p-10 bg-gradient-to-br from-[#1b4332] via-[#153427] to-[#0c1f17] text-white relative overflow-hidden">
+        <!-- Background golden sunrise rays -->
+        <div class="absolute -right-20 -top-20 w-[500px] h-[500px] rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Header -->
+        <div class="flex items-start justify-between z-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-900/80 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2 border border-emerald-600/30">
+              Slide 7 • Conclusion & Vision
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              SakaHanda: Empowering Farmers with Practical Technology
+            </h2>
+            <p class="text-sm sm:text-base font-semibold text-emerald-200 mt-1">
+              Transforming climate vulnerability into plot-level resilience for every Filipino farmer
+            </p>
+          </div>
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="text-xs font-mono font-bold text-amber-300">Handa ang Lupa</span>
+            <span class="text-xs font-semibold text-emerald-300">Ligtas ang Ani</span>
+          </div>
+        </div>
+
+        <!-- Inspiring Split Visual Hero -->
+        <div class="my-auto z-10 py-4">
+          <div class="glass-card-dark rounded-2xl p-6 sm:p-8 border border-emerald-500/30 relative flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
+            <!-- Left Side: Tech Satellite & IoT Stream -->
+            <div class="flex-1 space-y-3">
+              <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#2d6a4f] text-amber-300 text-xs font-mono font-bold">
+                Satellites • Physics • Local IoT
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black text-white leading-tight">
+                High-science in the cloud, practical text in the soil.
+              </h3>
+              <p class="text-xs sm:text-sm text-emerald-200 leading-relaxed">
+                By grounding global meteorological forecasts with localized IoT reference stations in Morong, we ensure no rice farmer is left to guess during extreme drought.
+              </p>
+            </div>
+
+            <!-- Center Visual Illustration: Satellite wave to farmer -->
+            <div class="w-full md:w-72 h-36 flex items-center justify-center shrink-0">
+              <svg class="w-full h-full" viewBox="0 0 280 140" fill="none">
+                <!-- Satellite in Space -->
+                <path d="M40 25 L65 40 L55 55 L30 40 Z" fill="#64748b" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="45" y1="20" x2="25" y2="10" stroke="#38bdf8" stroke-width="2"/>
+                <line x1="60" y1="45" x2="80" y2="55" stroke="#38bdf8" stroke-width="2"/>
+                <!-- Signal Waves -->
+                <path d="M70 50 A 40 40 0 0 1 110 80" stroke="#34d399" stroke-width="2" stroke-dasharray="3 3"/>
+                <path d="M85 45 A 60 60 0 0 1 135 90" stroke="#eab308" stroke-width="2" stroke-dasharray="3 3"/>
+                <!-- Farmer in Field Silhouette -->
+                <circle cx="210" cy="50" r="14" fill="#fcd34d"/>
+                <!-- Straw hat -->
+                <polygon points="210,30 170,52 250,52" fill="#d97706"/>
+                <!-- Farmer body holding phone up -->
+                <path d="M190 75 C190 65, 230 65, 230 75 L228 115 L192 115 Z" fill="#2d6a4f"/>
+                <path d="M225 78 L240 70" stroke="#fcd34d" stroke-width="4" stroke-linecap="round"/>
+                <!-- Keypad Phone with Green screen glowing -->
+                <rect x="238" y="62" width="12" height="20" rx="2" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+                <rect x="240" y="64" width="8" height="7" fill="#4ade80"/>
+                <!-- Lush Green Field Base -->
+                <path d="M150 120 C180 115, 220 125, 270 120" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Closing Quote Banner & Final Tagline -->
+        <div class="z-10 space-y-3">
+          <div class="p-4 sm:p-5 rounded-2xl bg-black/40 border border-emerald-500/30 text-center relative">
+            <span class="text-amber-400 text-3xl font-serif absolute -top-4 left-6">“</span>
+            <p class="text-sm sm:text-base font-bold text-amber-200 italic max-w-4xl mx-auto leading-relaxed">
+              Sa harap ng El Niño, hindi natin mapipigilan ang paghinto ng ulan. Pero kaya nating pigilan ang pagkagutom.
+            </p>
+            <span class="text-amber-400 text-3xl font-serif absolute -bottom-5 right-6">”</span>
+          </div>
+
+          <div class="w-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 text-slate-950 px-4 py-3 rounded-xl flex items-center justify-between font-black text-sm sm:text-base shadow-lg">
+            <span>SakaHanda: Handa ang Lupa, Ligtas ang Ani.</span>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-stone-900">Morong, Rizal • 2026</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SUBTITLE / CLOSED CAPTION BAR (SYNCHRONIZED WITH VOICEOVER) -->
+    <div id="subtitle-bar" class="w-full max-w-4xl mt-3 px-4 py-2.5 rounded-xl bg-black/80 border border-emerald-500/40 text-center text-xs sm:text-sm font-medium text-emerald-200 transition-all duration-300 flex items-center justify-center min-h-[44px] shadow-lg">
+      <span class="text-amber-300 mr-2 font-mono font-bold text-xs">CC:</span>
+      <span id="subtitle-text">Click "Play Video Deck" to experience full animated voiceover presentation.</span>
+    </div>
+
+    <!-- PRESENTATION SLIDE THUMBNAIL TRACKER -->
+    <div class="flex items-center justify-center gap-2 sm:gap-3 mt-4 w-full max-w-2xl px-2">
+      <button class="thumb-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition bg-[#2d6a4f] text-white border border-emerald-400" data-slide="1">1</button>
+      <button class="thumb-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition bg-[#142e23] text-emerald-300 hover:bg-[#1f4534]" data-slide="2">2</button>
+      <button class="thumb-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition bg-[#142e23] text-emerald-300 hover:bg-[#1f4534]" data-slide="3">3</button>
+      <button class="thumb-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition bg-[#142e23] text-emerald-300 hover:bg-[#1f4534]" data-slide="4">4</button>
+      <button class="thumb-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition bg-[#142e23] text-emerald-300 hover:bg-[#1f4534]" data-slide="5">5</button>
+      <button class="thumb-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition bg-[#142e23] text-emerald-300 hover:bg-[#1f4534]" data-slide="6">6</button>
+      <button class="thumb-btn px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition bg-[#142e23] text-emerald-300 hover:bg-[#1f4534]" data-slide="7">7</button>
+    </div>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION & KEYBOARD HELPER BAR -->
+  <footer class="w-full bg-[#12281e] border-t border-[#2d6a4f]/30 px-4 py-2 flex items-center justify-between text-xs text-emerald-300/80">
+    <div class="flex items-center gap-2">
+      <button id="btn-prev-slide" class="px-3 py-1 rounded-md bg-[#1a382c] hover:bg-[#254d3d] text-white font-semibold transition flex items-center gap-1">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+        <span>Previous</span>
+      </button>
+      <button id="btn-next-slide" class="px-3 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center gap-1">
+        <span>Next</span>
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+      </button>
+    </div>
+
+    <!-- Keyboard Shortcuts Legend -->
+    <div class="hidden md:flex items-center gap-4 text-[11px]">
+      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">← / →</kbd> Navigate</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">Space</kbd> Play / Pause</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">F</kbd> Fullscreen</span>
+      <span><kbd class="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 font-mono">1-7</kbd> Direct Jump</span>
+    </div>
+
+    <div class="font-mono text-emerald-400 font-bold">
+      SakaHanda 2026
+    </div>
+  </footer>
+
+  <!-- PRESENTER NOTES & VOICEOVER SCRIPT DRAWER (MODAL/OFFCANVAS) -->
+  <aside id="notes-drawer" class="fixed right-0 top-0 bottom-0 w-full sm:w-96 bg-[#10231a] border-l border-emerald-600/40 p-5 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 overflow-y-auto text-white flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between pb-3 border-b border-emerald-800">
+        <h3 class="font-bold text-base text-amber-300 flex items-center gap-2">
+          <span>🎙</span> Presenter Script & Notes
+        </h3>
+        <button id="btn-close-notes" class="text-emerald-300 hover:text-white p-1 rounded">✕</button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <span class="text-xs font-mono font-bold text-emerald-400 uppercase">Slide Timing</span>
+          <div class="text-xs text-stone-300 mt-0.5">Approx. 45–60 seconds per slide (7 minutes total).</div>
+        </div>
+
+        <div>
+          <span class="text-xs font-mono font-bold text-amber-300 uppercase">Tagalog Voiceover Script</span>
+          <p id="notes-script-tl" class="text-xs text-stone-200 mt-1 leading-relaxed bg-[#173326] p-3 rounded-lg border border-emerald-800/60 font-sans"></p>
+        </div>
+
+        <div>
+          <span class="text-xs font-mono font-bold text-emerald-400 uppercase">English Voiceover Script</span>
+          <p id="notes-script-en" class="text-xs text-stone-300 mt-1 leading-relaxed bg-[#173326] p-3 rounded-lg border border-emerald-800/60 font-sans"></p>
+        </div>
+
+        <div>
+          <span class="text-xs font-mono font-bold text-emerald-400 uppercase">Judge Defense Talking Point</span>
+          <p id="notes-defense" class="text-xs text-emerald-100 mt-1 leading-relaxed bg-[#0a1811] p-3 rounded-lg border border-emerald-900"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-4 border-t border-emerald-900 mt-4 text-[11px] text-emerald-400 text-center">
+      Morong Municipal Agriculture Office • Hackathon Defense Deck
+    </div>
+  </aside>
+
+  <!-- JAVASCRIPT: Presentation Engine & Speech Synthesis Voiceover -->
+  <script>
+    // Slide Data & Bilingual Scripts matching the 7-minute presentation
+    const slidesData = [
+      {
+        id: 1,
+        title: "Title & The Disconnect",
+        duration: 45, // seconds for autoplay
+        tl: "Maligayang pagdating sa SakaHanda: Handa ang Lupa, Ligtas ang Ani. Isang plot-level water stress early warning system para sa Morong, Rizal gamit ang ESP32 at ordinaryong keypad SMS. Sa kasalukuyan, naglalabas ang PAGASA ng malalawak na drought advisory para sa buong rehiyon. Ngunit para sa ating mga magsasaka sa Sitio Pulong Kumanoy, hindi sinasabi ng balita kung kailan eksaktong mauubusan ng tubig ang kanilang mismong palayan. Ito ang agwat sa pagitan ng regional news at local field reality.",
+        en: "Welcome to SakaHanda: Plot-Level Water Stress Early Warning System for Morong, Rizal using ESP32 IoT stations and basic keypad SMS. Today, PAGASA releases broad regional drought advisories. But for a farmer in Sitio Pulong Kumanoy, broad news doesn't answer the vital question: When will my rice field run out of water? This is the critical disconnect between regional headlines and plot-level farm reality.",
+        defense: "Farmers cannot rely on regional macro-forecasts because micro-topography and soil textures vary drastically across barangays."
+      },
+      {
+        id: 2,
+        title: "Agricultural Losses & The Technology Disconnect",
+        duration: 50,
+        tl: "Tingnan natin ang bigat ng suliranin. Mahigit limampu't pitong bilyong piso ang nawawala sa agrikultura ng Pilipinas tuwing El Niño, na may banta ng pitong daang libong metric tons na bawas sa ani. Dahil sa pangamba, ang mga magsasaka ay nag-aaksaya ng tatlong daan hanggang limang daang piso bawat pagbomba ng krudo, kahit may sapat pa palang moisture sa ilalim ng lupa. Bukod dito, animnapung taon ang average age ng ating mga magsasaka. Hawak nila ay lumang keypad phone—walang smartphone apps, at walang internet connection sa gitna ng bukid.",
+        en: "Let's examine the scale of the problem. Over 57 billion pesos was lost in Philippine agriculture during recent El Niño events, with a looming 700,000 metric ton rice reduction. Driven by panic and uncertainty, farmers waste 300 to 500 pesos on diesel per unnecessary pumping session while rootwater is still adequate. Furthermore, the average Filipino farmer is 60 years old and carries a basic keypad phone with zero mobile data in remote fields.",
+        defense: "Solutions requiring smartphone apps fail immediately due to farmer age and poor rural data coverage."
+      },
+      {
+        id: 3,
+        title: "SakaHanda — Connecting LGU Municipal Agriculture to Keypad Phones",
+        duration: 50,
+        tl: "Ang solusyon: SakaHanda. Direktang ikinokonekta ng SakaHanda ang Morong Municipal Agriculture Office patungo sa keypad phone ng magsasaka. Sa tulong ng scientific FAO-56 Water Balance equation at IRRI Safe AWD benchmarks, nagpapadala ang system ng libreng Tagalog text alert sa simpleng phone ng bawat magsasaka. Isang daang porsyentong libreng text alerts, zero smartphone required.",
+        en: "The solution is SakaHanda: directly bridging the Morong Municipal Agriculture Office to basic keypad phones. Utilizing the FAO-56 scientific water balance engine and IRRI Alternate Wetting and Drying benchmarks, SakaHanda transmits timely Tagalog SMS alerts directly to the farmer's pocket. 100% free text alerts, zero smartphone or app required.",
+        defense: "SMS guarantees universal 100% reach on basic 2G/3G networks with zero cost to the farmer."
+      },
+      {
+        id: 4,
+        title: "Barangay Reference Stations & Meteorological Weather Engine",
+        duration: 55,
+        tl: "Paano ito gumagana? May tatlong simpleng hakbang ang aming sistema. Una: IoT Reference Station. Isang solar-powered ESP32 field tube na nakapwesto sa mga strategic clusters tulad ng Barihan-Lagundi Solar Pump. Ikalawa: Pinagsasama ng aming server ang Open-Meteo 10-day weather forecast at IRRI Safe AWD soil moisture equations. Ikatlo: Naglalabas ito ng eksaktong countdown para sa magsasaka: 'May 4 na araw ka pa bago mag-water stress ang palay.' Hindi teorya, kundi direktang gabay sa aksyon.",
+        en: "How does it work? Through a three-step municipal architecture. First, an IoT Reference Station: an ESP32 field tube installed at communal clusters like the Barihan-Lagundi Solar Pump. Second, the meteorological engine combines Open-Meteo 10-day forecasts with FAO-56 soil moisture depletion math. Third, it generates a precise actionable countdown: 'You have 4 days before your rice enters water stress.' Actionable, localized intelligence.",
+        defense: "The sensor is not per farm—one communal station grounds the model for 100+ surrounding farmers."
+      },
+      {
+        id: 5,
+        title: "Real-Time Municipal Dashboard & Multi-Tier SMS Dispatch",
+        duration: 55,
+        tl: "Narito ang live municipal dashboard ng Morong. Minomonitor nito ang walong barangay gamit ang tatlong antas ng alerto: Green para sa LIGTAS kapag higit limang araw pa ang tubig; Amber para sa BANTAYAN kapag tatlo hanggang limang araw na lang; at Red para sa KRITIKAL kapag dalawang araw o mas mababa na lang. Sa sandaling pumasok sa KRITIKAL, awtomatikong tumutunog ang Nokia keypad phone ng magsasaka: 'SakaHanda Morong: KRITIKAL! May 2 araw na lang bago mag-water stress ang palay.'",
+        en: "Here is the real-time Morong Municipal Agriculture Dashboard. All 8 barangays are monitored across three clear alert tiers: Green for LIGTAS with over 5 days of water; Amber for BANTAYAN with 3 to 5 days remaining; and Red for KRITIKAL with 2 days or less. The moment a plot enters the critical threshold, the farmer's Nokia keypad phone receives the text: 'SakaHanda Morong: KRITIKAL! You have 2 days left before water stress.'",
+        defense: "Hysteresis state machines prevent duplicate text spamming when soil moisture fluctuates around thresholds."
+      },
+      {
+        id: 6,
+        title: "Ultra-Low Cost, LGU Funded & Agronomic Water Savings",
+        duration: 50,
+        tl: "Pag-usapan natin ang gastos at impact. Ang bawat Solar Reference Station ay nagkakahalaga lamang ng isang libo limang daang piso at nakakapagserbisyo sa mahigit isang daang magsasaka. Ang text alerts ay nagkakahalaga lamang ng limang piso at animnapung sentimos bawat magsasaka sa buong anim na buwang crop cycle. Libre ang Open-Meteo at HiveMQ APIs. Ito ay pinopondohan sa ilalim ng limang porsyentong LDRRMF Calamity Budget ng Morong LGU. Ang resulta: labinlima hanggang tatlumpung porsyentong bawas sa gastos sa tubig at krudo batay sa IRRI Safe AWD standard.",
+        en: "Consider the unmatched cost efficiency and proven impact. Each Solar Reference Station costs just 1,500 pesos and serves over 100 surrounding farmers. SMS delivery costs only 5 pesos and 60 centavos per farmer for an entire 6-month crop cycle. The weather engine utilizes free open APIs, funded via the Morong LGU 5% Calamity Budget. This yields proven 15 to 30 percent savings in irrigation water and diesel fuel.",
+        defense: "Funded sustainably through mandated municipal disaster funds (RA 10121) without burdening farmers."
+      },
+      {
+        id: 7,
+        title: "SakaHanda: Empowering Farmers with Practical Technology",
+        duration: 45,
+        tl: "Bilang pagtatapos: Binibigyang-lakas ng SakaHanda ang ating mga magsasaka gamit ang angkop at abot-kayang teknolohiya. Mula sa satellite at IoT sensors, diretso sa kamay ng magsasaka sa gitna ng bukirin. Sa harap ng El Niño, hindi natin mapipigilan ang paghinto ng ulan. Pero kaya nating pigilan ang pagkagutom. SakaHanda: Handa ang Lupa, Ligtas ang Ani. Maraming salamat po.",
+        en: "In conclusion: SakaHanda empowers our grassroots farmers with practical, accessible technology. Connecting satellite meteorological data directly to the hands of the farmer in the field. Facing El Niño, we cannot stop the rain from pausing. But together, we can prevent starvation. SakaHanda: Handa ang Lupa, Ligtas ang Ani. Thank you very much.",
+        defense: "SakaHanda proves that IoT and AI achieve maximum social impact when designed for the most accessible human interface: SMS."
+      }
+    ];
+
+    // State
+    let currentSlide = 1;
+    let isPlaying = false;
+    let isMuted = false;
+    let currentLang = 'tl'; // 'tl' or 'en'
+    let synth = window.speechSynthesis;
+    let currentUtterance = null;
+    let autoPlayTimer = null;
+
+    // DOM Elements
+    const slidePages = document.querySelectorAll('.slide-page');
+    const thumbBtns = document.querySelectorAll('.thumb-btn');
+    const curSlideNumEl = document.getElementById('current-slide-num');
+    const totalSlidesNumEl = document.getElementById('total-slides-num');
+    const subtitleTextEl = document.getElementById('subtitle-text');
+    const btnPlayAll = document.getElementById('btn-play-all');
+    const iconPlay = document.getElementById('icon-play');
+    const labelPlay = document.getElementById('label-play');
+    const btnMute = document.getElementById('btn-mute');
+    const langTlBtn = document.getElementById('lang-tl');
+    const langEnBtn = document.getElementById('lang-en');
+    const btnPrev = document.getElementById('btn-prev-slide');
+    const btnNext = document.getElementById('btn-next-slide');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const btnToggleNotes = document.getElementById('btn-toggle-notes');
+    const btnCloseNotes = document.getElementById('btn-close-notes');
+    const notesDrawer = document.getElementById('notes-drawer');
+    const notesScriptTl = document.getElementById('notes-script-tl');
+    const notesScriptEn = document.getElementById('notes-script-en');
+    const notesDefense = document.getElementById('notes-defense');
+
+    totalSlidesNumEl.textContent = slidesData.length;
+
+    // Update Slide View
+    function showSlide(index, triggerVoice = false) {
+      if (index < 1) index = 1;
+      if (index > slidesData.length) index = slidesData.length;
+      currentSlide = index;
+
+      slidePages.forEach((page, idx) => {
+        if (idx + 1 === currentSlide) {
+          page.classList.add('active');
+        } else {
+          page.classList.remove('active');
+        }
+      });
+
+      // Update Thumbnails
+      thumbBtns.forEach((btn, idx) => {
+        if (idx + 1 === currentSlide) {
+          btn.classList.add('bg-[#2d6a4f]', 'text-white', 'border-emerald-400');
+          btn.classList.remove('bg-[#142e23]', 'text-emerald-300');
+        } else {
+          btn.classList.remove('bg-[#2d6a4f]', 'text-white', 'border-emerald-400');
+          btn.classList.add('bg-[#142e23]', 'text-emerald-300');
+        }
+      });
+
+      curSlideNumEl.textContent = currentSlide;
+
+      // Update Notes Drawer
+      const data = slidesData[currentSlide - 1];
+      notesScriptTl.textContent = data.tl;
+      notesScriptEn.textContent = data.en;
+      notesDefense.textContent = data.defense;
+
+      // Update Subtitles
+      const textToSpeak = currentLang === 'tl' ? data.tl : data.en;
+      subtitleTextEl.textContent = textToSpeak;
+
+      if (triggerVoice && !isMuted) {
+        speakNarration(textToSpeak, () => {
+          if (isPlaying) {
+            // After narration completes, advance to next slide or stop
+            if (currentSlide < slidesData.length) {
+              setTimeout(() => {
+                showSlide(currentSlide + 1, true);
+              }, 1200);
+            } else {
+              stopPresentation();
+            }
+          }
+        });
+      }
+    }
+
+    // Voiceover Speech Synthesis
+    function speakNarration(text, onEndCallback) {
+      if (!synth) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      synth.cancel(); // cancel any active utterance
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      currentUtterance = utterance;
+
+      // Try selecting appropriate voices
+      const voices = synth.getVoices();
+      if (currentLang === 'tl') {
+        const tlVoice = voices.find(v => v.lang.includes('fil') || v.lang.includes('tl') || v.lang.includes('id'));
+        if (tlVoice) utterance.voice = tlVoice;
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+      } else {
+        const enVoice = voices.find(v => v.lang.startsWith('en'));
+        if (enVoice) utterance.voice = enVoice;
+        utterance.rate = 1.02;
+        utterance.pitch = 1.0;
+      }
+
+      utterance.onend = () => {
+        if (onEndCallback) onEndCallback();
+      };
+
+      utterance.onerror = (e) => {
+        console.warn('SpeechSynthesis error:', e);
+        if (onEndCallback) onEndCallback();
+      };
+
+      synth.speak(utterance);
+    }
+
+    function startPresentation() {
+      isPlaying = true;
+      btnPlayAll.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+      btnPlayAll.classList.add('bg-red-600', 'hover:bg-red-500');
+      labelPlay.textContent = 'Pause Deck';
+      iconPlay.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+      showSlide(currentSlide, true);
+    }
+
+    function stopPresentation() {
+      isPlaying = false;
+      if (synth) synth.cancel();
+      btnPlayAll.classList.remove('bg-red-600', 'hover:bg-red-500');
+      btnPlayAll.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+      labelPlay.textContent = 'Play Video Deck';
+      iconPlay.innerHTML = '<path d="M8 5v14l11-7z"/>';
+    }
+
+    // Button Listeners
+    btnPlayAll.addEventListener('click', () => {
+      if (isPlaying) {
+        stopPresentation();
+      } else {
+        startPresentation();
+      }
+    });
+
+    btnPrev.addEventListener('click', () => {
+      if (isPlaying) stopPresentation();
+      showSlide(currentSlide - 1);
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (isPlaying) stopPresentation();
+      showSlide(currentSlide + 1);
+    });
+
+    thumbBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (isPlaying) stopPresentation();
+        const target = parseInt(btn.getAttribute('data-slide'), 10);
+        showSlide(target);
+      });
+    });
+
+    // Language Toggle
+    langTlBtn.addEventListener('click', () => {
+      currentLang = 'tl';
+      langTlBtn.classList.add('bg-amber-400', 'text-stone-900', 'font-bold');
+      langTlBtn.classList.remove('text-emerald-200');
+      langEnBtn.classList.remove('bg-amber-400', 'text-stone-900', 'font-bold');
+      langEnBtn.classList.add('text-emerald-200');
+      subtitleTextEl.textContent = slidesData[currentSlide - 1].tl;
+      if (isPlaying) {
+        showSlide(currentSlide, true);
+      }
+    });
+
+    langEnBtn.addEventListener('click', () => {
+      currentLang = 'en';
+      langEnBtn.classList.add('bg-amber-400', 'text-stone-900', 'font-bold');
+      langEnBtn.classList.remove('text-emerald-200');
+      langTlBtn.classList.remove('bg-amber-400', 'text-stone-900', 'font-bold');
+      langTlBtn.classList.add('text-emerald-200');
+      subtitleTextEl.textContent = slidesData[currentSlide - 1].en;
+      if (isPlaying) {
+        showSlide(currentSlide, true);
+      }
+    });
+
+    // Mute Toggle
+    btnMute.addEventListener('click', () => {
+      isMuted = !isMuted;
+      if (isMuted) {
+        btnMute.classList.add('text-red-400');
+        if (synth) synth.cancel();
+      } else {
+        btnMute.classList.remove('text-red-400');
+        if (isPlaying) {
+          showSlide(currentSlide, true);
+        }
+      }
+    });
+
+    // Fullscreen Toggle
+    btnFullscreen.addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => console.log(err));
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Presenter Notes Drawer
+    btnToggleNotes.addEventListener('click', () => {
+      notesDrawer.classList.toggle('translate-x-full');
+    });
+    btnCloseNotes.addEventListener('click', () => {
+      notesDrawer.classList.add('translate-x-full');
+    });
+
+    // Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        if (isPlaying) stopPresentation();
+        showSlide(currentSlide + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        if (isPlaying) stopPresentation();
+        showSlide(currentSlide - 1);
+      } else if (e.key === ' ') {
+        e.preventDefault();
+        btnPlayAll.click();
+      } else if (e.key === 'f' || e.key === 'F') {
+        btnFullscreen.click();
+      } else if (e.key >= '1' && e.key <= '7') {
+        if (isPlaying) stopPresentation();
+        showSlide(parseInt(e.key, 10));
+      }
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      showSlide(1, false);
+      // Populate speech voices if ready
+      if (synth && synth.onvoiceschanged !== undefined) {
+        synth.onvoiceschanged = () => {};
+      }
+    });
+  </script>
+</body>
+</html>
