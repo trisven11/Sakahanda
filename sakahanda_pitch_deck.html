@@ -111,6 +111,37 @@
       background: #2d6a4f;
       border-radius: 3px;
     }
+
+    /* Print / Export to PDF CSS */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      header, footer, #notes-drawer, .thumb-btn, .hidden-print {
+        display: none !important;
+      }
+      main {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      #deck-canvas {
+        border: none !important;
+        box-shadow: none !important;
+        max-height: none !important;
+        height: auto !important;
+      }
+      .slide-page {
+        display: flex !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        min-height: 100vh !important;
+        padding: 2.5rem !important;
+        background: #ffffff !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between bg-[#0b1a14] text-slate-900 antialiased selection:bg-[#2d6a4f] selection:text-white">
@@ -151,6 +182,18 @@
 
     <!-- Right Utility Buttons -->
     <div class="flex items-center space-x-2">
+      <!-- Download PowerPoint .PPTX -->
+      <a href="SakaHanda_Pitch_Deck.pptx" download="SakaHanda_Pitch_Deck.pptx" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs flex items-center gap-1.5 border border-emerald-500/50 font-bold transition shadow-sm" title="Download editable Microsoft PowerPoint .pptx deck">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+        <span>Download PPTX</span>
+      </a>
+
+      <!-- Print / Save as PDF -->
+      <button onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-[#183629] hover:bg-[#224b3a] text-emerald-200 hover:text-white text-xs flex items-center gap-1.5 border border-emerald-700/40 transition shadow-sm" title="Print or Save all slides as PDF">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+        <span class="hidden sm:inline font-semibold">PDF</span>
+      </button>
+
       <!-- Fullscreen Toggle -->
       <button id="btn-fullscreen" class="px-2.5 py-1.5 rounded-lg bg-[#183629] hover:bg-[#224b3a] text-emerald-200 hover:text-white text-xs flex items-center gap-1.5 border border-emerald-700/40 transition shadow-sm" title="Toggle Fullscreen (F)">
         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
