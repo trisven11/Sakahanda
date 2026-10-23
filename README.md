@@ -1,12 +1,12 @@
 # SakaHanda: Plot-Level Water Stress Early Warning System
 > **"Handa ang Lupa, Ligtas ang Ani"**  
-> Municipal Agriculture Office (MAO) | Municipality of Morong, Province of Rizal
+> Hackathon Prototype | Modeled for the Municipality of Morong, Province of Rizal
 
 ---
 
 ## 🌾 System Overview
 
-**SakaHanda** is an IoT-assisted, plot-level water stress early warning system designed specifically for smallholder rice farmers in **Morong, Rizal**. 
+**SakaHanda** is an IoT-assisted, plot-level water stress early warning prototype designed for smallholder rice farmers in **Morong, Rizal**. 
 
 While regional meteorological bulletins from PAGASA issue broad provincial advisories (e.g., *"CALABARZON Dry Spell"*), they lack the spatial and soil granularity needed by individual farmers. A farmer in **Sitio Pulong Kumanoy** or the **Barihan-Lagundi Solar Pump** cluster cannot determine from macro-news when their specific paddy will run out of rootzone moisture. Driven by anxiety and the appearance of cracked surface soil, farmers often burn ₱300–₱500 per panic-pumping session on diesel fuel—even when rootwater is still fully adequate.
 
@@ -100,4 +100,4 @@ npm run build
 
 ---
 
-*Developed for the Morong Municipal Agriculture Office | T.I.P.A. Hackathon 2026*
+*A working prototype modeled for the Municipality of Morong, Rizal | T.I.P.A. Hackathon 2026*
