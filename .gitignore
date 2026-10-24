@@ -8,5 +8,12 @@ coverage/
 !.env.example
 
 *.pdf
+*.pptx
+*.mp4
 pitch_deck_printable.html
+sakahanda_pitch_deck.html
+sakahanda_ad_storyboard.html
+sakahanda_ui_*.png
+.aistudio/
+public/assets/aistudio/
 
